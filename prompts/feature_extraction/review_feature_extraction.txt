@@ -33,6 +33,11 @@ Use exactly one of:
 - "negative"
 - "neutral"
 - "mixed"
+- "unknown"
+
+Use "unknown" when the review does not provide enough evidence
+to determine the customer's overall sentiment.
+Do not use "neutral" simply because sentiment evidence is absent.
 
 ## Output schema
 

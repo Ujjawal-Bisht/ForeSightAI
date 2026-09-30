@@ -9,7 +9,7 @@ pytest tests/unit/feature_extraction/test_llm_extractor.py -v
 """
 
 import pytest
-
+from pathlib import Path
 from foresightai.feature_extraction.llm_extractor import (
     LLMExtractor,
     build_extraction_prompt,
@@ -118,3 +118,84 @@ def test_extractor_retries_after_invalid_response():
 
     assert calls == 2
     assert result.overall_sentiment == "positive"
+
+def test_load_extraction_prompt_file():
+    prompt_path = Path(
+        "prompts/feature_extraction/review_feature_extraction.txt"
+    )
+
+    prompt = load_extraction_prompt(prompt_path)
+
+    assert prompt.strip()
+    assert "# ForeSightAI — Review Feature Extraction" in prompt
+
+
+def test_extraction_prompt_contains_required_fields():
+    prompt_path = Path(
+        "prompts/feature_extraction/review_feature_extraction.txt"
+    )
+
+    prompt = load_extraction_prompt(prompt_path)
+
+    required_fields = [
+        "overall_sentiment",
+        "aspects",
+        "pain_points",
+        "preferences",
+        "feature_requests",
+        "behavioral_signals",
+    ]
+
+    for field in required_fields:
+        assert f'"{field}"' in prompt
+
+def test_extractor_uses_prompt_file():
+    prompt_path = Path(
+        "prompts/feature_extraction/review_feature_extraction.txt"
+    )
+
+    valid_response = """
+    {
+        "overall_sentiment": "positive",
+        "aspects": [
+            {
+                "aspect": "usability",
+                "sentiment": "positive"
+            }
+        ],
+        "pain_points": [],
+        "preferences": [
+            "simple interface"
+        ],
+        "feature_requests": [],
+        "behavioral_signals": [
+            "usability_focused"
+        ]
+    }
+    """
+
+    captured_prompt = {}
+
+    def fake_generate(prompt: str) -> str:
+        captured_prompt["value"] = prompt
+        return valid_response
+
+    extractor = LLMExtractor.from_prompt_file(
+        generate_fn=fake_generate,
+        prompt_path=prompt_path,
+    )
+
+    result = extractor.extract_review(
+        review_text="The software is easy to use.",
+        title="Test Software",
+        rating=5,
+    )
+
+    assert "Test Software" in captured_prompt["value"]
+    assert "5" in captured_prompt["value"]
+    assert "The software is easy to use." in captured_prompt["value"]
+
+    assert result.overall_sentiment == "positive"
+    assert result.aspects[0].aspect == "usability"
+    assert result.preferences == ["simple interface"]
+    assert result.behavioral_signals == ["usability_focused"]
