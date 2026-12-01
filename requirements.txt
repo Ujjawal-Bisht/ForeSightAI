@@ -4,12 +4,17 @@ djangorestframework>=3.16
 django-environ==0.14.0
 psycopg2-binary==2.9.12
 sqlparse==0.5.5
+sqlalchemy>=2.1
+psycopg[binary]>=3.2
+pgvector>=0.4
+python-dotenv>=1.2
 
 # ML / clustering
 scikit-learn>=1.4
 hdbscan>=0.8
 numpy>=1.26
 pandas>=2.2
+alembic>=1.13
 
 # Embeddings 
 sentence-transformers>=2.7
