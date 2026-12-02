@@ -1,6 +1,10 @@
 import os
+
+import pytest
+
 from dotenv import load_dotenv
 from google import genai
+
 
 def test_api_key_loads():
     load_dotenv()
@@ -13,6 +17,12 @@ def test_client_initialization():
     client = genai.Client(api_key=api_key)
     assert client is not None
 
+
+@pytest.mark.live_api
+@pytest.mark.skipif(
+    os.getenv("RUN_LIVE_API_TESTS") != "1",
+    reason="Set RUN_LIVE_API_TESTS=1 to call the live Gemini API.",
+)
 def test_reply():
     load_dotenv()
     api_key = os.getenv("GEMINI_API_KEY")  

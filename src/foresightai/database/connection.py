@@ -36,7 +36,6 @@ def test_database_connection() -> bool:
             print("Database:", database_name)
             print("Version:", database_version.split(",")[0])
 
-        return True
 
     except Exception as error:
         print("Database connection failed:", type(error).__name__)

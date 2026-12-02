@@ -4,11 +4,10 @@ This test validates the reusable ingestion implementation against the real
 cleaned JSONL dataset using only the first 12,000 records.
 
 Run with:
-    pytest -m integration tests/test_ingestion_integration.py -v
+    pytest -m integration tests/integration/test_ingestion_integration.py -v
 
 Requirements:
     - PostgreSQL must be running.
-    - The review_dedupe table must already exist.
     - Database credentials must be available through the project's .env.
 """
 
@@ -16,7 +15,7 @@ from pathlib import Path
 
 import pytest
 
-from foresightai.database.connection import get_postgres_connection
+from foresightai.database.connection import engine
 from foresightai.ingestion.preprocessing import preprocess_chunk
 from foresightai.ingestion.reader import read_dataset_in_chunks
 
@@ -42,7 +41,17 @@ def test_12k_ingestion_pipeline():
     if not CLEAN_DATASET_PATH.exists():
         pytest.fail(f"Clean dataset not found: {CLEAN_DATASET_PATH}")
 
-    connection = get_postgres_connection()
+    connection = engine.raw_connection()
+
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("DROP TABLE IF EXISTS pg_temp.review_dedupe")
+
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        connection.close()
+        raise
 
     total_input = 0
     total_valid = 0
@@ -51,9 +60,15 @@ def test_12k_ingestion_pipeline():
     chunks_processed = 0
 
     try:
-        # Start from a clean deduplication state.
+        # Isolate test hashes from the persistent review_dedupe table.
         with connection.cursor() as cursor:
-            cursor.execute("TRUNCATE TABLE review_dedupe;")
+            cursor.execute(
+                """
+                CREATE TEMPORARY TABLE review_dedupe (
+                    review_hash VARCHAR(64) PRIMARY KEY
+                ) ON COMMIT PRESERVE ROWS;
+                """
+            )
         connection.commit()
 
         for chunk in read_dataset_in_chunks(
@@ -105,4 +120,9 @@ def test_12k_ingestion_pipeline():
         raise
 
     finally:
-        connection.close()
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute("DROP TABLE IF EXISTS pg_temp.review_dedupe")
+            connection.commit()
+        finally:
+            connection.close()

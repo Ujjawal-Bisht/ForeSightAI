@@ -6,10 +6,6 @@ from bs4 import BeautifulSoup
 import pandas as pd
 import re
 from langdetect import detect, LangDetectException
-from foresightai.database.repositories.review_hash_repository import (
-    is_duplicate_hash,
-    insert_review_hash,
-)
 
 CHUNK_SIZE = 5000
 
@@ -614,11 +610,13 @@ def preprocess_chunk(
     connection,
 ):
     stats = Counter()
-    clean_records = []
-    valid_before_dedup = 0
+    if connection is None:
+        raise ValueError("connection is required for chunk deduplication.")
 
-    for record_idx, record in enumerate(chunk.to_dict(orient="records")):
-
+    valid_records = []
+    seen_hashes = set()
+    unique_records = []
+    for record in chunk.to_dict(orient="records"):
         clean_record, rejection_reason = preprocess_record(
             record=record,
             text_col=text_column,
@@ -629,50 +627,54 @@ def preprocess_chunk(
             stats[rejection_reason] += 1
             continue
 
-        valid_before_dedup += 1
+        valid_records.append(clean_record)
+        review_hash = clean_record["review_hash"]
+        if review_hash not in seen_hashes:
+            seen_hashes.add(review_hash)
+            unique_records.append(clean_record)
 
-        # Use savepoint to isolate database operations
-        savepoint_name = f"sp_{record_idx}"
-        
-        try:
-            # Create savepoint
-            with connection.cursor() as cur:
-                cur.execute(f"SAVEPOINT {savepoint_name}")
-            
-            if is_duplicate_postgres(
-                connection=connection,
-                review_hash=clean_record["review_hash"]
-            ):
-                stats["duplicate_records"] += 1
-                # Release savepoint on success
-                with connection.cursor() as cur:
-                    cur.execute(f"RELEASE {savepoint_name}")
-                continue
-
-            insert_review_hash(
-                review_hash=clean_record["review_hash"],
-                connection=connection
+    unique_hashes = [record["review_hash"] for record in unique_records]
+    inserted_hashes = set()
+    if unique_hashes:
+        with connection.cursor() as cur:
+            cur.execute(
+                """
+                SELECT review_hash
+                FROM review_dedupe
+                WHERE review_hash = ANY(%s)
+                """,
+                (unique_hashes,),
             )
+            existing_hashes = {row[0] for row in cur.fetchall()}
+            candidate_hashes = [
+                review_hash
+                for review_hash in unique_hashes
+                if review_hash not in existing_hashes
+            ]
 
-            clean_records.append(clean_record)
-            # Release savepoint on success
-            with connection.cursor() as cur:
-                cur.execute(f"RELEASE {savepoint_name}")
-        
-        except Exception as e:
-            # Rollback to savepoint on error
-            try:
-                with connection.cursor() as cur:
-                    cur.execute(f"ROLLBACK TO {savepoint_name}")
-            except Exception:
-                pass
-            print(f"[DEBUG] Error at record {record_idx}: {type(e).__name__}: {e}")
-            stats["database_errors"] += 1
-            continue
+            if candidate_hashes:
+                cur.execute(
+                    """
+                    INSERT INTO review_dedupe (review_hash)
+                    SELECT candidate_hash::varchar(64)
+                    FROM unnest(%s::text[]) AS candidates(candidate_hash)
+                    ON CONFLICT (review_hash) DO NOTHING
+                    RETURNING review_hash
+                    """,
+                    (candidate_hashes,),
+                )
+                inserted_hashes = {row[0] for row in cur.fetchall()}
 
+    clean_records = [
+        record
+        for record in unique_records
+        if record["review_hash"] in inserted_hashes
+    ]
     stats["input_records"] = len(chunk)
-    stats["valid_before_deduplication"] = valid_before_dedup
+    stats["valid_before_deduplication"] = len(valid_records)
+    stats["duplicate_records"] = len(valid_records) - len(clean_records)
     stats["clean_records"] = len(clean_records)
+    stats["database_errors"] = 0
 
     if clean_records:
         clean_chunk = pd.DataFrame(clean_records)
