@@ -1,6 +1,28 @@
+import json
 from pathlib import Path
 
 import pandas as pd
+
+
+def _validate_jsonl_records(path: Path) -> None:
+    """Reject malformed JSONL before any chunks are yielded."""
+    with path.open(encoding="utf-8") as dataset:
+        for line_number, line in enumerate(dataset, start=1):
+            if not line.strip():
+                continue
+
+            try:
+                record = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise ValueError(
+                    f"Invalid JSONL record at line {line_number}: {exc.msg}"
+                ) from exc
+
+            if not isinstance(record, dict):
+                raise ValueError(
+                    f"Invalid JSONL record at line {line_number}: "
+                    "each record must be a JSON object."
+                )
 
 
 def read_dataset_in_chunks(
@@ -26,6 +48,12 @@ def read_dataset_in_chunks(
     ------
     pandas.DataFrame
         One chunk of the dataset.
+
+    Raises
+    ------
+    ValueError
+        If the dataset format is unsupported or a JSONL line is malformed.
+        Malformed JSONL rejects the entire dataset before any chunks are yielded.
     """
 
     path = Path(path)
@@ -43,6 +71,7 @@ def read_dataset_in_chunks(
     suffix = path.suffix.lower()
 
     if suffix == ".jsonl":
+        _validate_jsonl_records(path)
         reader = pd.read_json(
             path,
             lines=True,

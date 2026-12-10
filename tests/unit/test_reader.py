@@ -91,6 +91,24 @@ def test_read_dataset_in_chunks_rejects_invalid_chunk_size(tmp_path):
         list(read_dataset_in_chunks(input_path, chunk_size=0))
 
 
+def test_read_dataset_in_chunks_reports_malformed_jsonl_line(tmp_path):
+    """Malformed JSONL rejects the dataset and identifies the line."""
+    input_path = tmp_path / "sample.jsonl"
+    input_path.write_text('{"id": 1}\n{"id":\n', encoding="utf-8")
+
+    with pytest.raises(ValueError, match="Invalid JSONL record at line 2"):
+        list(read_dataset_in_chunks(input_path, chunk_size=1))
+
+
+def test_read_dataset_in_chunks_rejects_non_object_jsonl_records(tmp_path):
+    """Each JSONL line must contain a record object."""
+    input_path = tmp_path / "sample.jsonl"
+    input_path.write_text('{"id": 1}\n[2, 3]\n', encoding="utf-8")
+
+    with pytest.raises(ValueError, match="line 2.*JSON object"):
+        list(read_dataset_in_chunks(input_path, chunk_size=1))
+
+
 def test_read_dataset_in_chunks_missing_file_raises_error(tmp_path):
     """A missing input file should raise an appropriate error."""
     missing_path = tmp_path / "missing.jsonl"
