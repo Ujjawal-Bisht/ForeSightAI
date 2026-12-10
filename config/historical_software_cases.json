@@ -1,0 +1,41 @@
+[
+  {
+    "case_id": "unity-runtime-fee",
+    "product": "Unity Engine",
+    "announcement_date": "2023-09-12",
+    "proposal": "Introduce a new runtime pricing fee based on game installs after a game exceeds revenue and installation thresholds.",
+    "observed_sentiment": "negative",
+    "observed_outcome": "The original install-based proposal drew developer objections about the fee and implementation. Unity revised the policy and later canceled it.",
+    "observation_scope": "Developer feedback and the vendor's documented policy reversal, without a representative sentiment survey.",
+    "sources": [
+      "https://discussions.unity.com/t/unity-plan-pricing-and-packaging-updates/927079",
+      "https://unity.com/blog/unity-is-canceling-the-runtime-fee"
+    ]
+  },
+  {
+    "case_id": "windows-recall-original-preview",
+    "product": "Windows 11",
+    "announcement_date": "2024-05-20",
+    "proposal": "Add an AI feature that regularly takes snapshots of activity on a personal computer and lets the owner search earlier on-screen activity.",
+    "observed_sentiment": "negative",
+    "observed_outcome": "Security and privacy concerns accompanied the initial announcement. Microsoft deferred the broad preview and moved to smaller Insider testing.",
+    "observation_scope": "Documented expert concerns and a deployment change after the announcement, rather than sentiment about the eventual reworked product.",
+    "sources": [
+      "https://apnews.com/article/6ba8df3f22e9fca599d20f2d5770cd95",
+      "https://blogs.windows.com/windowsexperience/2024/06/07/update-on-the-recall-preview-feature-for-copilot-pcs/"
+    ]
+  },
+  {
+    "case_id": "windows-restore-taskbar-position",
+    "product": "Windows 11",
+    "announcement_date": "2026-05-15",
+    "proposal": "Restore a taskbar customization setting so users can place the taskbar on the top, bottom, left, or right edge of the screen.",
+    "observed_sentiment": "positive",
+    "observed_outcome": "Microsoft described movable taskbar placement as one of its most requested features and started rolling the option out to Experimental-channel Insiders. Published user reactions to plans to restore taskbar customization included support and criticism of the original removal.",
+    "observation_scope": "Demand for the restored option and qualitative reactions from engaged users, without a representative post-rollout survey.",
+    "sources": [
+      "https://blogs.windows.com/windows-insider/2026/05/15/improving-windows-quality-making-taskbar-and-start-more-personal/",
+      "https://www.windowscentral.com/microsoft/windows-11/users-react-to-windows-11-bringing-back-the-taskbar-legacy-features"
+    ]
+  }
+]
