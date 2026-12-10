@@ -6,6 +6,7 @@ from foresightai.feature_extraction.llm_extractor import LLMGenerateFunction
 from foresightai.personas.report import PersonaConfiguration
 from foresightai.simulation.agents import Reaction, react
 from foresightai.simulation.change_analysis import ChangeAnalysis
+from foresightai.simulation.checkpoint import ReactionCheckpoint
 from foresightai.simulation.evidence import EvidenceCoverage
 
 
@@ -23,10 +24,13 @@ def simulate_reactions(
     configuration: PersonaConfiguration,
     change: ChangeAnalysis,
     evidence: EvidenceCoverage,
+    *,
+    checkpoint: ReactionCheckpoint | None = None,
 ) -> list[PersonaInteraction]:
     personas = sorted(configuration.personas, key=lambda persona: persona.cluster)
     initial = {
-        persona.cluster: react(generate, persona, change, evidence) for persona in personas
+        persona.cluster: react(generate, persona, change, evidence, checkpoint=checkpoint)
+        for persona in personas
     }
     reactions = []
     for persona in personas:
@@ -36,7 +40,8 @@ def simulate_reactions(
             if cluster != persona.cluster
         )
         revised = react(
-            generate, persona, change, evidence, initial=initial[persona.cluster], peers=peers
+            generate, persona, change, evidence, initial=initial[persona.cluster], peers=peers,
+            checkpoint=checkpoint,
         )
         reactions.append(PersonaInteraction(
             cluster=persona.cluster,

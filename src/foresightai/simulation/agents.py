@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from foresightai.feature_extraction.llm_extractor import LLMGenerateFunction
 from foresightai.personas.report import PilotPersona
 from foresightai.simulation.change_analysis import ChangeAnalysis
+from foresightai.simulation.checkpoint import ReactionCheckpoint
 from foresightai.simulation.evidence import EvidenceCoverage
 
 
@@ -35,6 +36,7 @@ def react(
     initial: Reaction | None = None,
     peers: Sequence[tuple[int, Reaction]] = (),
     attempts: int = 2,
+    checkpoint: ReactionCheckpoint | None = None,
 ) -> Reaction:
     if attempts < 1:
         raise ValueError("At least one reaction attempt is required.")
@@ -71,6 +73,9 @@ def react(
         + "\nContext:\n"
         + json.dumps(context)
     )
+    cached = checkpoint.load(prompt) if checkpoint is not None else None
+    if cached is not None:
+        return Reaction.model_validate_json(cached)
     for attempt in range(1, attempts + 1):
         try:
             response = Reaction.model_validate_json(generate(prompt))
@@ -82,6 +87,8 @@ def react(
                 raise ValueError("Initial reaction must have a null revision reason.")
             if initial is not None and not (response.revision_reason or "").strip():
                 raise ValueError("Revised reaction must explain its reasoning.")
+            if checkpoint is not None:
+                checkpoint.save(prompt, response)
             return response
         except (ValueError, RuntimeError, APIError) as exc:
             if isinstance(exc, APIError) and exc.code not in {429, 500, 502, 503, 504}:

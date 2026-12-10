@@ -1,0 +1,185 @@
+{
+  "simulation_id": "b333b637-ea2f-45da-9004-ae094ad1b04e",
+  "change_analysis": {
+    "description": "Reduce application startup time from eight seconds to three.",
+    "change_types": [
+      "performance"
+    ],
+    "affected_aspects": [
+      "startup time"
+    ]
+  },
+  "persona_configuration": {
+    "k": 3,
+    "seed": 42,
+    "extraction_version": "v1-222ee4318a1e9a158ba591a8d4e20131",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "review_ids": [
+      47749,
+      47750,
+      47751,
+      47752,
+      47753,
+      47754,
+      47755,
+      47756,
+      47757,
+      47758,
+      47759,
+      47760,
+      47761,
+      47762,
+      47763,
+      47764,
+      47765,
+      47766,
+      47767,
+      47768
+    ]
+  },
+  "reaction_model": "gemini-3.5-flash-lite",
+  "historical_evidence": {
+    "method": "cohort-aspect-terms-v1",
+    "level": "none",
+    "cohort_size": 20,
+    "direct_review_count": 0,
+    "related_only_review_count": 0,
+    "directly_covered_aspects": [],
+    "reviews": []
+  },
+  "simulation_prediction": {
+    "initial": {
+      "stance_shares": {
+        "accept": 0.9999999999999999,
+        "neutral": 0.0,
+        "reject": 0.0
+      },
+      "weighted_score": 0.9199999999999999
+    },
+    "revised": {
+      "stance_shares": {
+        "accept": 0.9999999999999999,
+        "neutral": 0.0,
+        "reject": 0.0
+      },
+      "weighted_score": 0.96
+    },
+    "weighted_score_change": 0.040000000000000036,
+    "personas": [
+      {
+        "cluster": 0,
+        "review_share": 0.7,
+        "initial": {
+          "stance": "accept",
+          "strength": 5,
+          "reasoning": "Reducing the application startup time from eight seconds to three directly improves overall usability and user experience, aligning with general preferences for easy-to-use software and efficient performance. Since historical coverage for startup time is absent, we assume that a faster startup is universally welcomed by users seeking a smoother entry into the application.",
+          "benefits": [
+            "Significantly faster access to the application",
+            "Improved overall user experience and responsiveness"
+          ],
+          "concerns": [],
+          "evidence_review_ids": [],
+          "revision_reason": null
+        },
+        "peers_seen": [
+          1,
+          2
+        ],
+        "revised": {
+          "stance": "accept",
+          "strength": 5,
+          "reasoning": "Reducing application startup time from eight seconds to three significantly improves user experience and responsiveness, aligning with preferences for easy-to-use software. Given that direct historical coverage for startup time is absent, we assume users universally appreciate a faster and smoother entry into the application. Reconsidering the peer reactions, which also unanimously accept the change due to general performance improvements, I retain my initial stance as faster load times directly benefit usability without any apparent drawbacks.",
+          "benefits": [
+            "Significantly faster access to the application",
+            "Improved overall user experience and responsiveness"
+          ],
+          "concerns": [],
+          "evidence_review_ids": [],
+          "revision_reason": "Retained the initial stance as peer reactions strongly align with the universal benefits of improved application responsiveness, and no conflicting concerns were raised."
+        },
+        "stance_changed": false
+      },
+      {
+        "cluster": 1,
+        "review_share": 0.2,
+        "initial": {
+          "stance": "accept",
+          "strength": 3,
+          "reasoning": "The proposed change reduces application startup time from eight seconds to three, which directly addresses general performance issues although historical signals for this specific aspect are absent. Since the coverage level is none, I assume faster startup is universally welcomed by users frustrated with sluggishness.",
+          "benefits": [
+            "Significantly faster application launch",
+            "Improved overall responsiveness and user experience"
+          ],
+          "concerns": [
+            "Potential introduction of bugs during performance optimization"
+          ],
+          "evidence_review_ids": [],
+          "revision_reason": null
+        },
+        "peers_seen": [
+          0,
+          2
+        ],
+        "revised": {
+          "stance": "accept",
+          "strength": 4,
+          "reasoning": "Reducing application startup time from eight seconds to three is a major performance improvement. Although direct historical signals for startup time are absent, peer reactions strongly support this change as a universal benefit for user experience and responsiveness. Given my persona has experienced poor performance in the past, a faster startup directly addresses sluggishness.",
+          "benefits": [
+            "Significantly faster application launch",
+            "Improved overall responsiveness and user experience"
+          ],
+          "concerns": [
+            "Potential stability issues during optimization"
+          ],
+          "evidence_review_ids": [],
+          "revision_reason": "Retained the initial acceptance stance after reviewing peer reactions, which similarly highlight the universal benefit of a faster startup time, aligning well with the need for better application responsiveness."
+        },
+        "stance_changed": false
+      },
+      {
+        "cluster": 2,
+        "review_share": 0.1,
+        "initial": {
+          "stance": "accept",
+          "strength": 5,
+          "reasoning": "Reducing startup time from eight seconds to three directly improves general application responsiveness, which aligns with the persona's preference for reliable and smooth software without bugs, even though direct historical signals for startup time are absent.",
+          "benefits": [
+            "Significantly faster app launch",
+            "Improved overall responsiveness and user experience"
+          ],
+          "concerns": [],
+          "evidence_review_ids": [],
+          "revision_reason": null
+        },
+        "peers_seen": [
+          0,
+          1
+        ],
+        "revised": {
+          "stance": "accept",
+          "strength": 5,
+          "reasoning": "Reducing startup time from eight seconds to three directly improves general application responsiveness, aligning with the persona's preference for smooth and reliable software. After reviewing the peer reactions, which also strongly support the change, I retain my stance as a faster startup time universally enhances user experience.",
+          "benefits": [
+            "Significantly faster app launch",
+            "Improved overall responsiveness and user experience"
+          ],
+          "concerns": [],
+          "evidence_review_ids": [],
+          "revision_reason": "Retained the initial stance as peer reactions unanimously support the performance improvement, and a faster startup time is universally beneficial for overall usability."
+        },
+        "stance_changed": false
+      }
+    ]
+  },
+  "recommendation": {
+    "decision": "Revise",
+    "method": "review-share-and-evidence-v1",
+    "reasons": [
+      "The revised reaction and evidence together fall short of the Ship criteria.",
+      "Direct historical aspect coverage is limited, so the prediction is extrapolative."
+    ],
+    "concerns": [
+      "Potential stability issues during optimization"
+    ]
+  }
+}
