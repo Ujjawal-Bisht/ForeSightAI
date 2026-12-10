@@ -42,6 +42,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "rest_framework",
+    "rest_framework.authtoken",
     "foreSightAI",
 ]
 
@@ -125,3 +127,12 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = "static/"
+
+
+# Simulation jobs are processed by the run_simulation_worker management command.
+SIMULATION_PERSONA_REPORT = Path(env(
+    "SIMULATION_PERSONA_REPORT",
+    default=str(BASE_DIR.parent / "reports" / "persona_pilot_v1-222ee4318a1e9a158ba591a8d4e20131.json"),
+))
+SIMULATION_MODEL = env("SIMULATION_MODEL", default="gemini-3.5-flash-lite")
+SIMULATION_MAX_RUN_SECONDS = env.int("SIMULATION_MAX_RUN_SECONDS", default=1800)

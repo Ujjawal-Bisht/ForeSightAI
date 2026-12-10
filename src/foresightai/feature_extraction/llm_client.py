@@ -13,6 +13,7 @@ class GeminiClient:
         model: str,
         thinking_level: str = "low",
         max_output_tokens: int = 2048,
+        timeout_seconds: float | None = None,
     ) -> None:
         if not api_key:
             raise ValueError("Google API key is required.")
@@ -24,7 +25,13 @@ class GeminiClient:
         self.model = model
         self.thinking_level = thinking_level
         self.max_output_tokens = max_output_tokens
-        self.client = genai.Client(api_key=api_key)
+        if timeout_seconds is not None and timeout_seconds <= 0:
+            raise ValueError("timeout_seconds must be positive.")
+        self.client = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(timeout=int(timeout_seconds * 1000))
+            if timeout_seconds is not None else None,
+        )
 
     def generate(self, prompt: str) -> str:
         """Send a prompt to Gemini and return the text response."""

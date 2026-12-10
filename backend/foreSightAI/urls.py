@@ -16,8 +16,12 @@ Including another URLconf
 """
 
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
+
+from .api.views import SimulationSubmitView
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("api/v1/", include("foreSightAI.api.urls")),
+    path("api/simulate/", SimulationSubmitView.as_view(), name="simulate"),
 ]
