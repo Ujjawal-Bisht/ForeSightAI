@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import environ
+from dotenv import load_dotenv
 import yaml
 
 
@@ -11,7 +12,7 @@ BASE_DIR = Path(__file__).resolve().parents[3]
 # --------------------------------------------------
 
 env = environ.Env()
-env.read_env(BASE_DIR / ".env")
+load_dotenv(BASE_DIR / ".env")
 
 
 # --------------------------------------------------
