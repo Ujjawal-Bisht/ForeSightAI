@@ -1,0 +1,206 @@
+{
+  "case_id": "windows-recall-original-preview",
+  "simulation": {
+    "simulation_id": "5eba6778-4291-4c7d-aac3-f5c0b8749e06",
+    "change_analysis": {
+      "description": "Add an AI feature that regularly takes snapshots of activity on a personal computer and lets the owner search earlier on-screen activity.",
+      "change_types": [
+        "privacy"
+      ],
+      "affected_aspects": [
+        "activity history"
+      ]
+    },
+    "persona_configuration": {
+      "k": 3,
+      "seed": 42,
+      "extraction_version": "v1-222ee4318a1e9a158ba591a8d4e20131",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "review_ids": [
+        47749,
+        47750,
+        47751,
+        47752,
+        47753,
+        47754,
+        47755,
+        47756,
+        47757,
+        47758,
+        47759,
+        47760,
+        47761,
+        47762,
+        47763,
+        47764,
+        47765,
+        47766,
+        47767,
+        47768
+      ]
+    },
+    "reaction_model": "gemini-3.5-flash-lite",
+    "historical_evidence": {
+      "method": "cohort-aspect-terms-v1",
+      "level": "none",
+      "cohort_size": 20,
+      "direct_review_count": 0,
+      "related_only_review_count": 0,
+      "directly_covered_aspects": [],
+      "reviews": []
+    },
+    "simulation_prediction": {
+      "initial": {
+        "stance_shares": {
+          "accept": 0.0,
+          "neutral": 0.0,
+          "reject": 0.9999999999999999
+        },
+        "weighted_score": -0.9999999999999999
+      },
+      "revised": {
+        "stance_shares": {
+          "accept": 0.0,
+          "neutral": 0.0,
+          "reject": 0.9999999999999999
+        },
+        "weighted_score": -0.9999999999999999
+      },
+      "weighted_score_change": 0.0,
+      "personas": [
+        {
+          "cluster": 0,
+          "review_share": 0.7,
+          "initial": {
+            "stance": "reject",
+            "strength": 5,
+            "reasoning": "As a user focused heavily on privacy, ease of use, and straightforward software without intrusive background monitoring, an AI feature that constantly takes snapshots of all on-screen activity is a massive intrusion. Given that historical preferences center around easy installation and simple use, continuous screen capturing introduces severe privacy risks and potential performance drains without any requested benefit.",
+            "benefits": [],
+            "concerns": [
+              "Constant screen capturing compromises personal privacy and sensitive data",
+              "Potential impact on system performance and storage",
+              "Unsolicited feature that adds unnecessary complexity to software"
+            ],
+            "evidence_review_ids": [],
+            "revision_reason": null
+          },
+          "peers_seen": [
+            1,
+            2
+          ],
+          "revised": {
+            "stance": "reject",
+            "strength": 5,
+            "reasoning": "After reviewing peer reactions, my initial stance to reject the proposed AI screen-capturing feature remains entirely unchanged. The feature poses severe privacy risks through continuous monitoring of on-screen activity, directly conflicting with the persona's preference for straightforward, easy-to-use software without intrusive background processes. Furthermore, the lack of direct coverage in historical reviews reinforces the assumption that such a complex addition will only introduce performance drains and stability issues rather than fulfilling any user-requested benefits.",
+            "benefits": [],
+            "concerns": [
+              "Constant screen capturing compromises personal privacy and sensitive data",
+              "Potential impact on system performance and storage",
+              "Unsolicited feature that adds unnecessary complexity to software",
+              "Risk of increased software bugs and system instability"
+            ],
+            "evidence_review_ids": [],
+            "revision_reason": "Retained the initial reject stance after considering peer reactions, as all peers similarly highlighted critical privacy violations and stability concerns regarding continuous background monitoring."
+          },
+          "stance_changed": false
+        },
+        {
+          "cluster": 1,
+          "review_share": 0.2,
+          "initial": {
+            "stance": "reject",
+            "strength": 5,
+            "reasoning": "Given the persona's focus on privacy, security, and past negative experiences with software performance and high pricing, introducing an AI feature that constantly takes snapshots of all on-screen activity is deeply alarming. This represents a massive expansion of surveillance on the personal computer, directly conflicting with security preferences and raising severe privacy risks without clear justification for reliability or value.",
+            "benefits": [
+              "Enables searching through past on-screen activity"
+            ],
+            "concerns": [
+              "Constant snapshots of personal computer activity create a massive privacy risk",
+              "Potential for sensitive data exposure",
+              "Poor historical software performance makes background AI features untrustworthy"
+            ],
+            "evidence_review_ids": [],
+            "revision_reason": null
+          },
+          "peers_seen": [
+            0,
+            2
+          ],
+          "revised": {
+            "stance": "reject",
+            "strength": 5,
+            "reasoning": "After reviewing the peer reactions, my initial stance to reject the proposed AI feature remains entirely justified and unchanged. The peers strongly echo my concerns regarding the severe privacy risks and potential performance degradation associated with continuous screen capturing. Given my persona's historical emphasis on security, privacy, and past frustrations with poor software performance, introducing an automated background surveillance tool is completely unacceptable.",
+            "benefits": [
+              "Enables searching through past on-screen activity"
+            ],
+            "concerns": [
+              "Constant snapshots of personal computer activity create a massive privacy risk",
+              "Potential for sensitive data exposure",
+              "Poor historical software performance makes background AI features untrustworthy",
+              "Potential system performance drain and resource consumption"
+            ],
+            "evidence_review_ids": [],
+            "revision_reason": "Retained the initial rejection stance after alignment with peer reactions emphasizing severe privacy risks and system stability concerns, noting weak direct historical coverage which heightens distrust in background AI features."
+          },
+          "stance_changed": false
+        },
+        {
+          "cluster": 2,
+          "review_share": 0.1,
+          "initial": {
+            "stance": "reject",
+            "strength": 5,
+            "reasoning": "As a user who values software reliability and ease of use, and has experienced frustrating bugs and navigation issues in the past (such as difficulty finding content and interface glitches), the addition of an intrusive AI feature that constantly takes snapshots of my PC activity raises severe privacy and stability concerns. Given the lack of direct coverage in historical reviews, I must assume this complex background feature will likely introduce more intermittent bugs and performance issues rather than improving my workflow.",
+            "benefits": [],
+            "concerns": [
+              "Severe privacy risks from continuous screen capturing",
+              "Potential for increased software bugs and system instability",
+              "Unwanted background resource consumption"
+            ],
+            "evidence_review_ids": [],
+            "revision_reason": null
+          },
+          "peers_seen": [
+            0,
+            1
+          ],
+          "revised": {
+            "stance": "reject",
+            "strength": 5,
+            "reasoning": "After reviewing the peer reactions, which unanimously reject the proposed change due to severe privacy risks and potential system instability, I am retaining my stance. The persona's history of encountering bugs, navigation issues, and a strong preference for reliable software strongly aligns with the peers' concerns that continuous screen capturing will introduce performance degradation and stability issues.",
+            "benefits": [],
+            "concerns": [
+              "Severe privacy risks from continuous screen capturing",
+              "High potential for increased software bugs and system instability",
+              "Unwanted background resource consumption impacting system performance"
+            ],
+            "evidence_review_ids": [],
+            "revision_reason": "Retained the initial rejection stance after considering peer reactions, as the unanimous concern regarding privacy and system stability reinforces the assumption that this complex background feature will negatively impact reliability."
+          },
+          "stance_changed": false
+        }
+      ]
+    },
+    "recommendation": {
+      "decision": "Hold",
+      "method": "review-share-and-evidence-v1",
+      "reasons": [
+        "At least half of the cohort weight rejects the change in the revised round.",
+        "Direct historical aspect coverage is limited, so the prediction is extrapolative."
+      ],
+      "concerns": [
+        "Constant screen capturing compromises personal privacy and sensitive data",
+        "Potential impact on system performance and storage",
+        "Unsolicited feature that adds unnecessary complexity to software",
+        "Risk of increased software bugs and system instability",
+        "Constant snapshots of personal computer activity create a massive privacy risk",
+        "Potential for sensitive data exposure",
+        "Poor historical software performance makes background AI features untrustworthy",
+        "Potential system performance drain and resource consumption",
+        "Severe privacy risks from continuous screen capturing",
+        "High potential for increased software bugs and system instability",
+        "Unwanted background resource consumption impacting system performance"
+      ]
+    }
+  }
+}

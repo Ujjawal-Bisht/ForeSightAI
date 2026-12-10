@@ -1,0 +1,258 @@
+{
+  "case_id": "windows-restore-taskbar-position",
+  "simulation": {
+    "simulation_id": "391f002d-94ce-4b69-954e-d99469983e78",
+    "change_analysis": {
+      "description": "Restore a taskbar customization setting so users can place the taskbar on the top, bottom, left, or right edge of the screen.",
+      "change_types": [
+        "usability"
+      ],
+      "affected_aspects": [
+        "navigation"
+      ]
+    },
+    "persona_configuration": {
+      "k": 3,
+      "seed": 42,
+      "extraction_version": "v1-222ee4318a1e9a158ba591a8d4e20131",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "review_ids": [
+        47749,
+        47750,
+        47751,
+        47752,
+        47753,
+        47754,
+        47755,
+        47756,
+        47757,
+        47758,
+        47759,
+        47760,
+        47761,
+        47762,
+        47763,
+        47764,
+        47765,
+        47766,
+        47767,
+        47768
+      ]
+    },
+    "reaction_model": "gemini-3.5-flash-lite",
+    "historical_evidence": {
+      "method": "cohort-aspect-terms-v1",
+      "level": "low",
+      "cohort_size": 20,
+      "direct_review_count": 1,
+      "related_only_review_count": 2,
+      "directly_covered_aspects": [
+        "navigation"
+      ],
+      "reviews": [
+        {
+          "review_id": 47758,
+          "cluster": 2,
+          "matches": [
+            {
+              "proposed_aspect": "navigation",
+              "historical_aspect": "usability",
+              "sentiment": "negative",
+              "strength": "related"
+            }
+          ]
+        },
+        {
+          "review_id": 47759,
+          "cluster": 0,
+          "matches": [
+            {
+              "proposed_aspect": "navigation",
+              "historical_aspect": "usability",
+              "sentiment": "positive",
+              "strength": "related"
+            }
+          ]
+        },
+        {
+          "review_id": 47761,
+          "cluster": 2,
+          "matches": [
+            {
+              "proposed_aspect": "navigation",
+              "historical_aspect": "interface",
+              "sentiment": "negative",
+              "strength": "related"
+            },
+            {
+              "proposed_aspect": "navigation",
+              "historical_aspect": "navigation",
+              "sentiment": "negative",
+              "strength": "direct"
+            }
+          ]
+        }
+      ]
+    },
+    "simulation_prediction": {
+      "initial": {
+        "stance_shares": {
+          "accept": 0.9999999999999999,
+          "neutral": 0.0,
+          "reject": 0.0
+        },
+        "weighted_score": 0.7599999999999999
+      },
+      "revised": {
+        "stance_shares": {
+          "accept": 0.9999999999999999,
+          "neutral": 0.0,
+          "reject": 0.0
+        },
+        "weighted_score": 0.7599999999999999
+      },
+      "weighted_score_change": 0.0,
+      "personas": [
+        {
+          "cluster": 0,
+          "review_share": 0.7,
+          "initial": {
+            "stance": "accept",
+            "strength": 4,
+            "reasoning": "Restoring taskbar placement customization directly improves usability and navigation flexibility for users who prefer different screen layouts. Although historical coverage for this specific persona cluster is low, the change aligns with preferences for easy-to-use software and addresses a common navigation pain point.",
+            "benefits": [
+              "Improves navigation flexibility",
+              "Enhances overall software usability",
+              "Allows personalized desktop setup"
+            ],
+            "concerns": [
+              "Potential UI bugs when moving the taskbar to different edges"
+            ],
+            "evidence_review_ids": [
+              47759
+            ],
+            "revision_reason": null
+          },
+          "peers_seen": [
+            1,
+            2
+          ],
+          "revised": {
+            "stance": "accept",
+            "strength": 4,
+            "reasoning": "Restoring taskbar placement customization directly improves usability and navigation flexibility for users who prefer different screen layouts. Although historical coverage for this specific persona cluster is low, peer reactions and historical signals support the change as a positive enhancement to interface usability and personal workspace setup.",
+            "benefits": [
+              "Improves navigation flexibility",
+              "Enhances overall software usability",
+              "Allows personalized desktop setup"
+            ],
+            "concerns": [
+              "Potential UI bugs when moving the taskbar to different edges"
+            ],
+            "evidence_review_ids": [
+              47759
+            ],
+            "revision_reason": "Retained the initial 'accept' stance after reviewing peer reactions, as peer clusters similarly validate that restoring taskbar flexibility improves usability and aligns with user preferences for intuitive interface control."
+          },
+          "stance_changed": false
+        },
+        {
+          "cluster": 1,
+          "review_share": 0.2,
+          "initial": {
+            "stance": "accept",
+            "strength": 3,
+            "reasoning": "The proposed change restores a taskbar customization setting for screen edge placement. Since direct coverage for this persona is low and historical signals show mixed feedback on usability and interface, we assume the user appreciates flexibility in navigation despite general past grievances with pricing and performance.",
+            "benefits": [
+              "Allows custom placement of the taskbar on any screen edge",
+              "Improves overall interface usability and flexibility"
+            ],
+            "concerns": [
+              "Past performance issues might affect overall satisfaction",
+              "Low direct coverage means potential unforeseen UI bugs"
+            ],
+            "evidence_review_ids": [],
+            "revision_reason": null
+          },
+          "peers_seen": [
+            0,
+            2
+          ],
+          "revised": {
+            "stance": "accept",
+            "strength": 3,
+            "reasoning": "After reviewing the peer reactions, I retain my initial stance to accept the change. Although historical coverage for this persona is low and past pain points focus heavily on pricing and performance, restoring taskbar customization provides clear navigation flexibility that benefits overall usability. The peer feedback reinforces that custom placement improves the desktop setup without introducing major conflicts.",
+            "benefits": [
+              "Allows custom placement of the taskbar on any screen edge",
+              "Improves overall interface usability and flexibility"
+            ],
+            "concerns": [
+              "Past performance issues might affect overall satisfaction",
+              "Low direct coverage means potential unforeseen UI bugs"
+            ],
+            "evidence_review_ids": [],
+            "revision_reason": "Retained the initial acceptance stance after considering peer reactions, noting that the navigation improvement is universally positive for usability despite the persona's unrelated past grievances with pricing and performance."
+          },
+          "stance_changed": false
+        },
+        {
+          "cluster": 2,
+          "review_share": 0.1,
+          "initial": {
+            "stance": "accept",
+            "strength": 4,
+            "reasoning": "The persona values ease of use and navigation flexibility, as indicated by historical feedback regarding interface and navigation pain points. Restoring taskbar customization addresses usability concerns by allowing users to arrange their workspace to their preference, which aligns with their preference for intuitive software control.",
+            "benefits": [
+              "Improves overall navigation flexibility",
+              "Enhances interface usability by allowing personalized screen layouts"
+            ],
+            "concerns": [
+              "Potential for introducing minor layout bugs given past reliability issues"
+            ],
+            "evidence_review_ids": [
+              47761,
+              47758
+            ],
+            "revision_reason": null
+          },
+          "peers_seen": [
+            0,
+            1
+          ],
+          "revised": {
+            "stance": "accept",
+            "strength": 4,
+            "reasoning": "The persona values ease of use and navigation flexibility, as indicated by historical feedback regarding interface and navigation pain points. Restoring taskbar customization addresses usability concerns by allowing users to arrange their workspace to their preference, which aligns with their preference for intuitive software control. Reading the peers confirms a shared positive outlook on navigation flexibility and usability improvements, reinforcing the decision to retain this stance.",
+            "benefits": [
+              "Improves overall navigation flexibility",
+              "Enhances interface usability by allowing personalized screen layouts"
+            ],
+            "concerns": [
+              "Potential for introducing minor layout bugs given past reliability issues"
+            ],
+            "evidence_review_ids": [
+              47761,
+              47758
+            ],
+            "revision_reason": "Retained the initial stance as peer reactions uniformly support the usability and navigation benefits of restoring taskbar customization."
+          },
+          "stance_changed": false
+        }
+      ]
+    },
+    "recommendation": {
+      "decision": "Revise",
+      "method": "review-share-and-evidence-v1",
+      "reasons": [
+        "The revised reaction and evidence together fall short of the Ship criteria.",
+        "Direct historical aspect coverage is limited, so the prediction is extrapolative."
+      ],
+      "concerns": [
+        "Potential UI bugs when moving the taskbar to different edges",
+        "Past performance issues might affect overall satisfaction",
+        "Low direct coverage means potential unforeseen UI bugs",
+        "Potential for introducing minor layout bugs given past reliability issues"
+      ]
+    }
+  }
+}

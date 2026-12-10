@@ -1,0 +1,318 @@
+{
+  "case_id": "unity-runtime-fee",
+  "simulation": {
+    "simulation_id": "b11eb7cc-1e87-4e5b-8c7e-57ea48da980c",
+    "change_analysis": {
+      "description": "Introduce a new runtime pricing fee based on game installs after a game exceeds revenue and installation thresholds.",
+      "change_types": [
+        "pricing",
+        "installation"
+      ],
+      "affected_aspects": [
+        "pricing",
+        "installation"
+      ]
+    },
+    "persona_configuration": {
+      "k": 3,
+      "seed": 42,
+      "extraction_version": "v1-222ee4318a1e9a158ba591a8d4e20131",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "review_ids": [
+        47749,
+        47750,
+        47751,
+        47752,
+        47753,
+        47754,
+        47755,
+        47756,
+        47757,
+        47758,
+        47759,
+        47760,
+        47761,
+        47762,
+        47763,
+        47764,
+        47765,
+        47766,
+        47767,
+        47768
+      ]
+    },
+    "reaction_model": "gemini-3.5-flash-lite",
+    "historical_evidence": {
+      "method": "cohort-aspect-terms-v1",
+      "level": "moderate",
+      "cohort_size": 20,
+      "direct_review_count": 7,
+      "related_only_review_count": 0,
+      "directly_covered_aspects": [
+        "installation",
+        "pricing"
+      ],
+      "reviews": [
+        {
+          "review_id": 47755,
+          "cluster": 0,
+          "matches": [
+            {
+              "proposed_aspect": "installation",
+              "historical_aspect": "installation",
+              "sentiment": "positive",
+              "strength": "direct"
+            }
+          ]
+        },
+        {
+          "review_id": 47756,
+          "cluster": 1,
+          "matches": [
+            {
+              "proposed_aspect": "pricing",
+              "historical_aspect": "pricing",
+              "sentiment": "negative",
+              "strength": "direct"
+            }
+          ]
+        },
+        {
+          "review_id": 47759,
+          "cluster": 0,
+          "matches": [
+            {
+              "proposed_aspect": "installation",
+              "historical_aspect": "installation",
+              "sentiment": "positive",
+              "strength": "direct"
+            }
+          ]
+        },
+        {
+          "review_id": 47761,
+          "cluster": 2,
+          "matches": [
+            {
+              "proposed_aspect": "pricing",
+              "historical_aspect": "pricing",
+              "sentiment": "positive",
+              "strength": "direct"
+            }
+          ]
+        },
+        {
+          "review_id": 47762,
+          "cluster": 1,
+          "matches": [
+            {
+              "proposed_aspect": "pricing",
+              "historical_aspect": "pricing",
+              "sentiment": "negative",
+              "strength": "direct"
+            }
+          ]
+        },
+        {
+          "review_id": 47764,
+          "cluster": 0,
+          "matches": [
+            {
+              "proposed_aspect": "pricing",
+              "historical_aspect": "pricing",
+              "sentiment": "positive",
+              "strength": "direct"
+            }
+          ]
+        },
+        {
+          "review_id": 47768,
+          "cluster": 0,
+          "matches": [
+            {
+              "proposed_aspect": "pricing",
+              "historical_aspect": "pricing",
+              "sentiment": "positive",
+              "strength": "direct"
+            }
+          ]
+        }
+      ]
+    },
+    "simulation_prediction": {
+      "initial": {
+        "stance_shares": {
+          "accept": 0.0,
+          "neutral": 0.0,
+          "reject": 0.9999999999999999
+        },
+        "weighted_score": -0.84
+      },
+      "revised": {
+        "stance_shares": {
+          "accept": 0.0,
+          "neutral": 0.0,
+          "reject": 0.9999999999999999
+        },
+        "weighted_score": -0.84
+      },
+      "weighted_score_change": 0.0,
+      "personas": [
+        {
+          "cluster": 0,
+          "review_share": 0.7,
+          "initial": {
+            "stance": "reject",
+            "strength": 4,
+            "reasoning": "The proposed runtime pricing fee based on game installs introduces unnecessary complexity and contradicts the persona's preference for straightforward and fair software pricing and easy installation. Historical signals from reviews 47764 and 47768 show an appreciation for transparent pricing, and adding fees tied to installation counts threatens this simplicity.",
+            "benefits": [
+              "Potentially increases revenue for developers who exceed high thresholds"
+            ],
+            "concerns": [
+              "Unpredictable runtime fees based on installations",
+              "Complicates the installation and pricing model",
+              "Creates friction for developers and users alike"
+            ],
+            "evidence_review_ids": [
+              47755,
+              47759,
+              47764,
+              47768
+            ],
+            "revision_reason": null
+          },
+          "peers_seen": [
+            1,
+            2
+          ],
+          "revised": {
+            "stance": "reject",
+            "strength": 4,
+            "reasoning": "The persona initially rejected the runtime fee based on game installs because it conflicts with their preferences for straightforward pricing and easy installation. After reviewing the peer reactions, which unanimously reject the proposal due to financial unpredictability and metric tracking complexity, the stance is retained as the concerns are strongly reinforced.",
+            "benefits": [
+              "Potentially increases revenue for developers who exceed high thresholds"
+            ],
+            "concerns": [
+              "Unpredictable runtime fees based on installations",
+              "Complicates the installation and pricing model",
+              "Creates friction and financial risk"
+            ],
+            "evidence_review_ids": [
+              47755,
+              47759,
+              47764,
+              47768
+            ],
+            "revision_reason": "Retained the rejection stance after considering peer reactions, as all peer clusters similarly highlighted concerns regarding unpredictable fees and financial risk, confirming the initial assessment."
+          },
+          "stance_changed": false
+        },
+        {
+          "cluster": 1,
+          "review_share": 0.2,
+          "initial": {
+            "stance": "reject",
+            "strength": 5,
+            "reasoning": "The persona has a history of negative sentiment regarding pricing structures, as indicated by past reviews. Introducing a new runtime pricing fee based on game installs directly threatens affordability and creates significant financial unpredictability for developers, aligning with their established pain points about high pricing and feeling burned by poor product value.",
+            "benefits": [
+              "None identified for this persona"
+            ],
+            "concerns": [
+              "Unpredictable runtime fees based on installations",
+              "Increased financial burden on developers",
+              "Potential exploitation of installation metrics"
+            ],
+            "evidence_review_ids": [
+              47756,
+              47762
+            ],
+            "revision_reason": null
+          },
+          "peers_seen": [
+            0,
+            2
+          ],
+          "revised": {
+            "stance": "reject",
+            "strength": 5,
+            "reasoning": "The persona maintains a strong rejection stance after considering peers. The introduction of a runtime pricing fee based on game installs is fundamentally misaligned with the persona's sensitivity to pricing and past negative experiences with high costs and feeling burned by poor value. Peer reactions uniformly reject the change due to unpredictability and financial risk, reinforcing the initial stance.",
+            "benefits": [
+              "None identified"
+            ],
+            "concerns": [
+              "Unpredictable runtime fees based on installations",
+              "Increased financial burden and risk",
+              "Complicated tracking and pricing models"
+            ],
+            "evidence_review_ids": [
+              47756,
+              47762
+            ],
+            "revision_reason": "Retaining the initial rejection stance as peer feedback consistently highlights the same financial risks and unpredictability, aligning with the persona's historical pricing concerns."
+          },
+          "stance_changed": false
+        },
+        {
+          "cluster": 2,
+          "review_share": 0.1,
+          "initial": {
+            "stance": "reject",
+            "strength": 4,
+            "reasoning": "As a user who values good value for money, the introduction of a new runtime pricing fee based on game installs introduces unpredictability and financial risk. Although historical feedback shows some positive sentiment towards pricing (review 47761), adding complex installation-based fees complicates the software model and goes against the preference for straightforward, fair pricing structures.",
+            "benefits": [
+              "Potential monetization scaling for successful developers"
+            ],
+            "concerns": [
+              "Unpredictable runtime fees based on installs",
+              "Complexity in tracking installation metrics",
+              "Potential negative impact on overall software value"
+            ],
+            "evidence_review_ids": [
+              47761
+            ],
+            "revision_reason": null
+          },
+          "peers_seen": [
+            0,
+            1
+          ],
+          "revised": {
+            "stance": "reject",
+            "strength": 4,
+            "reasoning": "After reviewing the peer reactions, my initial stance to reject the runtime pricing fee remains unchanged. Peers across clusters also highlight the unpredictable nature of installation-based fees and how they contradict the desire for straightforward, fair pricing and reliable software models. Review 47761 supports my value-for-money preference, and adding complex installation tracking undermines that.",
+            "benefits": [
+              "Potential monetization scaling for successful developers"
+            ],
+            "concerns": [
+              "Unpredictable runtime fees based on installs",
+              "Complexity in tracking installation metrics",
+              "Potential negative impact on overall software value"
+            ],
+            "evidence_review_ids": [
+              47761
+            ],
+            "revision_reason": "Retained the initial 'reject' stance after considering peer reactions, as the concerns regarding unpredictable installation-based fees and financial risk are widely shared and align with the persona's preference for good value for money."
+          },
+          "stance_changed": false
+        }
+      ]
+    },
+    "recommendation": {
+      "decision": "Hold",
+      "method": "review-share-and-evidence-v1",
+      "reasons": [
+        "At least half of the cohort weight rejects the change in the revised round."
+      ],
+      "concerns": [
+        "Unpredictable runtime fees based on installations",
+        "Complicates the installation and pricing model",
+        "Creates friction and financial risk",
+        "Increased financial burden and risk",
+        "Complicated tracking and pricing models",
+        "Unpredictable runtime fees based on installs",
+        "Complexity in tracking installation metrics",
+        "Potential negative impact on overall software value"
+      ]
+    }
+  }
+}
