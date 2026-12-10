@@ -126,3 +126,50 @@ def test_12k_ingestion_pipeline():
             connection.commit()
         finally:
             connection.close()
+
+@pytest.mark.integration
+def test_12k_batch_insert_into_reviews(tmp_path, monkeypatch):
+    from itertools import islice
+
+    from langdetect import DetectorFactory
+    from sqlalchemy import func, select
+
+    from foresightai.database.models import Review
+    from foresightai.ingestion.batch import ingest_reviews
+
+    monkeypatch.setattr(DetectorFactory, "seed", 0)
+    sample = tmp_path / "sample.jsonl"
+    with CLEAN_DATASET_PATH.open(encoding="utf-8") as source:
+        with sample.open("w", encoding="utf-8") as target:
+            target.writelines(islice((line for line in source if line.strip()), TEST_RECORDS))
+
+    reviews = Review.__table__
+    with engine.connect() as connection:
+        transaction = connection.begin()
+        try:
+            # Rows written during this test have this transaction's row version.
+            inserted = select(reviews).where(
+                reviews.c.ingested_at == func.transaction_timestamp()
+            )
+            batches = list(ingest_reviews(connection, sample, CHUNK_SIZE))
+            assert [batch["input_records"] for batch in batches] == [5000, 5000, 2000]
+            inserted_count = sum(batch["inserted_records"] for batch in batches)
+            assert inserted_count > 0
+            assert connection.scalar(select(func.count()).select_from(inserted.subquery())) == inserted_count
+            row = connection.execute(inserted.limit(1)).mappings().one()
+            assert row["text"] == row["raw_data"]["text"]
+            assert row["text_normalized"]
+            assert len(row["review_hash"]) == 64
+            for batch in batches:
+                assert batch["input_records"] == (
+                    batch["inserted_records"] + batch["duplicate_records"] + batch["rejected_records"]
+                )
+
+            replay = list(ingest_reviews(connection, sample, CHUNK_SIZE))
+            assert sum(batch["inserted_records"] for batch in replay) == 0
+            assert sum(batch["duplicate_records"] for batch in replay) == (
+                TEST_RECORDS - sum(batch["rejected_records"] for batch in batches)
+            )
+            print(f"Sample input: {TEST_RECORDS}, inserted: {inserted_count}, replay inserts: 0")
+        finally:
+            transaction.rollback()
