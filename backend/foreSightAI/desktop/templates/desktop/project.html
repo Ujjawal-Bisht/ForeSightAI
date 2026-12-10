@@ -1,0 +1,58 @@
+﻿{% extends "desktop/base.html" %}
+{% block title %}{{ project.name }} | ForeSightAI{% endblock %}
+{% block main %}
+<a href="{% url 'desktop-home' %}">All projects</a>
+<h1>{{ project.name }}</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if active %}<p class="status" role="status">{{ active.get_kind_display }} · {{ active.get_status_display }}{% if active.total %} · {{ active.progress }} of {{ active.total }}{% endif %}</p>{% endif %}
+<div class="split">
+<section class="panel"><h2>Imported reviews</h2>
+<div class="stat">{{ project.review_counts.accepted }}</div>
+<p>{{ project.review_counts.duplicates }} duplicates · {{ project.review_counts.rejected }} rejected</p>
+{% if project.rejected_rows %}<p class="muted">First rejected data rows (blank text, excessive length, or an invalid rating): {{ project.rejected_rows|join:", " }}</p>{% endif %}
+<p class="muted">{{ cohort_size }} reviews in the current persona cohort.</p>
+{% if not active %}
+<form action="{% url 'desktop-action' project.id %}" method="post">{% csrf_token %}
+<button name="action" value="sample">Analyze up to 200 reviews</button><button class="secondary" name="action" value="full">Analyze all reviews</button>
+</form><p class="muted">The sample balances ratings. Reported persona shares describe the analyzed cohort.</p>
+{% endif %}
+</section>
+<section class="panel"><h2>Activity and reports</h2>
+{% for job in jobs %}
+<div class="jobline"><span>{{ job.get_kind_display }} · {{ job.get_status_display }}</span>
+{% if job.kind == "assess" and job.status == "done" %}<a href="{% url 'desktop-report' project.id job.id %}">Open report</a>{% endif %}
+{% if job.status == "failed" and not active %}<form class="inline" action="{% url 'desktop-action' project.id %}" method="post">{% csrf_token %}<input type="hidden" name="job_id" value="{{ job.id }}"><button class="secondary" name="action" value="resume">Resume</button></form>{% endif %}
+</div>{% if job.error %}<p class="error">{{ job.error }}</p>{% endif %}
+{% endfor %}
+</section>
+</div>
+<section class="panel">
+<h2>Confirm proposed changes</h2>
+{% if not active %}
+<p class="muted">Edit individual changes, combine them in one field, or clear a field to remove it.</p>
+<form method="post" action="{% url 'desktop-action' project.id %}">
+{% csrf_token %}
+{% for change in changes %}
+<label for="change-{{ forloop.counter }}">Change {{ forloop.counter }} · {{ change.source }}</label>
+<input type="hidden" name="source" value="{{ change.source }}"><textarea id="change-{{ forloop.counter }}" name="description" maxlength="2000">{{ change.description }}</textarea>
+{% endfor %}
+{% if extra_rows %}<details {% if not changes %}open{% endif %}><summary>Add a change</summary>
+{% for row in extra_rows %}<label for="extra-{{ row }}">Additional change {{ forloop.counter }}</label>
+<input type="hidden" name="source" value="Manual"><textarea id="extra-{{ row }}" name="description" maxlength="2000"></textarea>
+{% endfor %}</details>{% endif %}
+<button class="secondary" name="action" value="save">Save changes</button>
+{% if cohort_size %}<button name="action" value="assess">Run assessment</button>{% endif %}
+</form>
+{% else %}<p class="muted">You can edit the changes when the current job finishes.</p>{% endif %}
+<details><summary>Read the source document</summary>
+{% for section in project.proposal_sections %}<h3>{{ section.source }}</h3><p class="raw">{{ section.text }}</p>{% endfor %}
+</details>
+</section>
+{% if not active %}
+<section class="panel"><h2>Delete project</h2>
+<form method="post" action="{% url 'desktop-action' project.id %}">{% csrf_token %}
+<label><input type="checkbox" name="confirm_delete" value="yes" required> Delete the imported data and saved reports.</label>
+<button class="danger" name="action" value="delete">Delete project</button>
+</form></section>
+{% endif %}
+{% endblock %}

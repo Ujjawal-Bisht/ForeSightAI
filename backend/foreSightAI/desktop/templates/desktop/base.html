@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if active %}<meta http-equiv="refresh" content="6">{% endif %}
+<title>{% block title %}ForeSightAI{% endblock %}</title>
+<style>
+:root{font-family:"Segoe UI",sans-serif;color:#182639;background:#edf2f5;font-size:16px;line-height:1.5}
+*{box-sizing:border-box}body{margin:0}.mast{background:#152735;color:#fff;padding:1.2rem max(1.5rem,calc((100vw - 1060px)/2));display:flex;justify-content:space-between;gap:1rem}
+.mast a{color:inherit;font-weight:700;text-decoration:none;letter-spacing:.02em}.mast span{color:#b8d3d8;font-size:.9rem}
+main{max-width:1060px;margin:auto;padding:2.5rem 1.25rem 4rem}h1,h2,h3{line-height:1.15;margin-top:0}h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em;margin-bottom:.5rem}h2{font-size:1.35rem}h3{font-size:1.1rem}a{color:#00605d}p{margin:.45rem 0 1rem}
+.panel{margin:1.25rem 0;padding:1.5rem;background:white;border:1px solid #d6e0e6;border-radius:12px}
+.split{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}.muted{color:#4b6070}.status{padding:.8rem;background:#e3f5f1;border-radius:6px}.error{background:#ffede7;color:#902e1b;padding:1rem;border-radius:8px}
+label{display:block;margin:.75rem 0 .25rem;font-weight:600}input:not([type=checkbox]),textarea{width:100%;font:inherit;border:1px solid #9aaebd;border-radius:6px;padding:.55rem .65rem}textarea{resize:vertical;min-height:4rem}
+button,.button{display:inline-block;cursor:pointer;border:1px solid #00605d;background:#00605d;color:white;font:inherit;font-weight:650;padding:.55rem .95rem;margin:.3rem .4rem .3rem 0;border-radius:7px;text-decoration:none}.secondary{background:white;color:#00605d}.danger{background:white;color:#8e3528;border-color:#8e3528}
+:focus-visible{outline:3px solid #1c76cc;outline-offset:3px}summary{cursor:pointer;font-weight:600;margin:.5rem 0}.stack{margin:1rem 0}.items{padding-left:1.25rem}.items li{margin:.25rem 0}.stat{font-size:1.8rem;font-weight:700}.badge{display:inline-block;font-weight:700;background:#d4ebe7;color:#164b48;padding:.2rem .55rem;border-radius:5px}.jobline{display:flex;align-items:center;justify-content:space-between;gap:.75rem;border-top:1px solid #d6e0e6;padding:.68rem 0}.inline{display:inline}.note{border-left:4px solid #3a8078;padding:.4rem .8rem}.raw{white-space:pre-wrap;overflow-wrap:anywhere}
+@media print{.mast,.noprint{display:none}body{background:white}main{padding:0}.panel{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="mast"><a href="{% url 'desktop-home' %}">ForeSightAI</a><span>Offline workspace</span></header>
+<main>{% block main %}{% endblock %}</main>
+</body>
+</html>

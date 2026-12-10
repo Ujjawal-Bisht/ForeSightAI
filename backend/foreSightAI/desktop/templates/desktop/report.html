@@ -1,0 +1,36 @@
+﻿{% extends "desktop/base.html" %}
+{% block title %}{{ job.project.name }} | Assessment{% endblock %}
+{% block main %}
+<div class="noprint"><a href="{% url 'desktop-project' job.project.id %}">Back to project</a></div>
+<h1>{{ job.project.name }}</h1>
+<p>{{ report.analyzed_reviews }} of {{ report.imported_reviews }} imported reviews analyzed</p>
+<section class="panel">
+<h2>Release recommendation <span class="badge">{{ report.release_decision }}</span></h2>
+<p class="note">This is decision support based on the selected reviews. The changes were assessed individually, and the most cautious result determines the release recommendation.</p>
+<ul class="items">{% for description in report.decision_drivers %}<li>{{ description }}</li>{% endfor %}</ul>
+<a class="button secondary noprint" href="?export=html">Export printable HTML</a>
+</section>
+{% for change in report.changes %}
+<section class="panel">
+<span class="badge">{{ change.recommendation.decision }}</span>
+<h2>{{ change.change_analysis.description }}</h2>
+<p class="muted">Proposal source: {{ change.proposal_source }}</p>
+<p>Direct evidence coverage: <strong>{{ change.historical_evidence.level }}</strong>. {{ change.historical_evidence.direct_review_count }} direct matches, {{ change.historical_evidence.related_only_review_count }} related-only matches.</p>
+<ul class="items">{% for reason in change.recommendation.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+{% if change.recommendation.concerns %}<h3>Risks</h3><ul class="items">{% for item in change.recommendation.concerns %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+<div class="split">{% for persona in change.simulation_prediction.personas %}
+<div>
+<h3>Persona {{ forloop.counter }}</h3>
+<p>{{ persona.initial.stance|capfirst }} → {{ persona.revised.stance|capfirst }}</p>
+<p>{{ persona.revised.reasoning }}</p>
+{% if persona.revised.benefits %}<p><strong>Expected benefits</strong></p><ul class="items">{% for item in persona.revised.benefits %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+<p class="muted">{{ persona.revised.revision_reason }}</p>
+{% if persona.revised.evidence_review_ids %}<p>Review IDs: {{ persona.revised.evidence_review_ids|join:", " }}</p>{% endif %}
+</div>{% endfor %}</div>
+{% if change.review_excerpts %}
+<h3>Supporting reviews</h3>
+{% for review in change.review_excerpts %}<blockquote><strong>Review {{ review.review_id }} · row {{ review.row }}</strong><br>{{ review.text }}</blockquote>{% endfor %}
+{% endif %}
+</section>
+{% endfor %}
+{% endblock %}

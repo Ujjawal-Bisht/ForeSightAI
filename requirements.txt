@@ -29,3 +29,8 @@ beautifulsoup4==4.15.0
 psycopg[binary]
 yaml
 google-genai
+httpx
+openpyxl
+python-docx
+pypdf
+waitress

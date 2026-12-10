@@ -1,0 +1,29 @@
+﻿{% extends "desktop/base.html" %}
+{% block main %}
+<h1>Customer impact assessments</h1>
+<p class="muted">Use your team's reviews to assess a proposed release before deployment.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<div class="split">
+<section class="panel">
+<h2>New project</h2>
+<form method="post" action="{% url 'desktop-create' %}" enctype="multipart/form-data">
+{% csrf_token %}
+<label for="name">Project name</label><input id="name" name="name" maxlength="120" required>
+<label for="reviews">Customer reviews</label><input id="reviews" name="reviews" type="file" accept=".csv,.xlsx,.json,.jsonl" required>
+<small>CSV, XLSX, JSON or JSONL. Up to 50,000 reviews with text and a 1–5 rating.</small>
+<details><summary>Map review columns</summary>
+<label for="text-column">Review text column</label><input id="text-column" name="text_column" value="text" required>
+<label for="rating-column">Rating column</label><input id="rating-column" name="rating_column" value="rating" required>
+</details>
+<label for="proposal">Proposed-change document</label><input id="proposal" name="proposal" type="file" accept=".txt,.pdf,.docx" required>
+<small>DOCX, text-based PDF or plain text.</small>
+<div class="stack"><button>Import project</button></div>
+</form>
+</section>
+<section class="panel">
+<h2>Your projects</h2>
+{% for project in projects %}<div class="jobline"><a href="{% url 'desktop-project' project.id %}">{{ project.name }}</a><small>{{ project.review_counts.accepted }} reviews</small></div>
+{% empty %}<p class="muted">Imported projects appear here.</p>{% endfor %}
+</section>
+</div>
+{% endblock %}
