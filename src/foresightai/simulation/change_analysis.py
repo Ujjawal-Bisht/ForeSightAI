@@ -11,10 +11,11 @@ ASPECT_TERMS = {
     ),
     "performance": ("performance", "responsiveness", "latency", "speed"),
     "reliability": ("reliability", "crash", "crashes", "stability"),
-    "navigation": ("navigation", "sidebar", "menu"),
+    "navigation": ("navigation", "sidebar", "menu", "taskbar"),
     "pricing": ("pricing", "subscription", "price"),
     "accessibility": ("accessibility", "screen reader", "keyboard navigation"),
     "security": ("security", "authentication", "privacy"),
+    "activity history": ("snapshots of activity", "on screen activity"),
     "compatibility": ("compatibility", "supported platform", "operating system"),
     "documentation": ("documentation", "help guide", "tutorial"),
     "installation": ("installation", "installer", "setup"),
@@ -28,6 +29,7 @@ RELATED_TERMS = {
 ASPECT_TYPES = {
     "startup time": "performance",
     "navigation": "usability",
+    "activity history": "privacy",
 }
 
 
