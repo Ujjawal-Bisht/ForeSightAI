@@ -92,3 +92,47 @@ def test_preprocess_chunk_rejects_missing_connection():
             rating_column="rating",
             connection=None,
         )
+
+
+def test_preprocess_record_normalizes_content_without_changing_input(monkeypatch):
+    monkeypatch.setattr(preprocessing, "detect_language", lambda text: "en")
+    raw = {
+        "title": " <b>Quick startup</b> ",
+        "text": "<p>The software\n now starts quickly.</p>",
+        "rating": "5.0",
+        "asin": "test-product",
+        "user_id": "test-reviewer",
+    }
+    original = raw.copy()
+    cleaned, reason = preprocessing.preprocess_record(raw)
+
+    assert reason is None
+    assert raw == original
+    assert cleaned["text_normalized"] == "The software now starts quickly."
+    assert cleaned["title_normalized"] == "Quick startup"
+    assert cleaned["rating"] == 5
+    assert len(cleaned["review_hash"]) == 64
+
+    equivalent, reason = preprocessing.preprocess_record({
+        **raw, "text": "The software now starts quickly.", "title": "Quick startup", "rating": 5,
+    })
+    assert reason is None
+    assert cleaned["review_hash"] == equivalent["review_hash"]
+
+
+@pytest.mark.parametrize(
+    ("text", "rating", "language", "expected"),
+    [
+        ("  ", 5, "en", "empty_or_too_short"),
+        ("The software starts quickly.", True, "en", "invalid_rating"),
+        ("The software starts quickly.", 4.5, "en", "invalid_rating"),
+        ("The software starts quickly.", 6, "en", "invalid_rating"),
+        ("Cette application fonctionne bien.", 4, "fr", "non_english"),
+        ("The software starts quickly.", 4, None, "undetectable_language"),
+    ],
+)
+def test_preprocess_record_reports_rejection_reason(monkeypatch, text, rating, language, expected):
+    monkeypatch.setattr(preprocessing, "LANGUAGE_FILTER_ENABLED", True)
+    monkeypatch.setattr(preprocessing, "KEEP_UNDETECTABLE_LANGUAGE", False)
+    monkeypatch.setattr(preprocessing, "detect_language", lambda text: language)
+    assert preprocessing.preprocess_record({"text": text, "rating": rating}) == (None, expected)

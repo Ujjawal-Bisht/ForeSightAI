@@ -1,4 +1,13 @@
-from foresightai.database.connection import test_database_connection
+"""Confirm the configured SQLAlchemy database can answer a PostgreSQL query."""
 
-if __name__ == "__main__":
-    test_database_connection()
+import pytest
+from sqlalchemy import text
+
+from foresightai.database.connection import engine
+
+
+@pytest.mark.integration
+def test_database_connection():
+    with engine.connect() as connection:
+        assert engine.dialect.name == "postgresql"
+        assert connection.scalar(text("SELECT 1")) == 1

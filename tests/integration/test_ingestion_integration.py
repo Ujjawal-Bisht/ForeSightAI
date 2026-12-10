@@ -11,11 +11,16 @@ Requirements:
     - Database credentials must be available through the project's .env.
 """
 
+import json
+from functools import cache
+from itertools import islice
 from pathlib import Path
 
 import pytest
+from langdetect import DetectorFactory
 
 from foresightai.database.connection import engine
+from foresightai.ingestion import preprocessing
 from foresightai.ingestion.preprocessing import preprocess_chunk
 from foresightai.ingestion.reader import read_dataset_in_chunks
 
@@ -35,12 +40,29 @@ TEXT_COLUMN = "text"
 RATING_COLUMN = "rating"
 
 
-@pytest.mark.integration
-def test_12k_ingestion_pipeline():
-    """Validate JSONL -> reader -> preprocessing -> PostgreSQL dedupe."""
+@pytest.fixture(scope="module")
+def prepared_sample(tmp_path_factory):
+    """Reuse real language detections without doing them inside database transactions."""
     if not CLEAN_DATASET_PATH.exists():
         pytest.fail(f"Clean dataset not found: {CLEAN_DATASET_PATH}")
 
+    sample = tmp_path_factory.mktemp("software-ingestion") / "sample.jsonl"
+    with CLEAN_DATASET_PATH.open(encoding="utf-8") as source:
+        with sample.open("w", encoding="utf-8") as target:
+            target.writelines(islice((line for line in source if line.strip()), TEST_RECORDS))
+
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(DetectorFactory, "seed", 0)
+        patch.setattr(preprocessing, "detect_language", cache(preprocessing.detect_language))
+        for chunk in read_dataset_in_chunks(sample, CHUNK_SIZE):
+            for record in json.loads(chunk.to_json(orient="records", date_format="iso")):
+                preprocessing.preprocess_record(record)
+        yield sample
+
+
+@pytest.mark.integration
+def test_12k_ingestion_pipeline(prepared_sample):
+    """Validate JSONL -> reader -> preprocessing -> PostgreSQL dedupe."""
     connection = engine.raw_connection()
 
     try:
@@ -72,7 +94,7 @@ def test_12k_ingestion_pipeline():
         connection.commit()
 
         for chunk in read_dataset_in_chunks(
-            CLEAN_DATASET_PATH,
+            prepared_sample,
             chunk_size=CHUNK_SIZE,
         ):
             remaining = TEST_RECORDS - total_input
@@ -128,20 +150,11 @@ def test_12k_ingestion_pipeline():
             connection.close()
 
 @pytest.mark.integration
-def test_12k_batch_insert_into_reviews(tmp_path, monkeypatch):
-    from itertools import islice
-
-    from langdetect import DetectorFactory
+def test_12k_batch_insert_into_reviews(prepared_sample):
     from sqlalchemy import func, select
 
     from foresightai.database.models import Review
     from foresightai.ingestion.batch import ingest_reviews
-
-    monkeypatch.setattr(DetectorFactory, "seed", 0)
-    sample = tmp_path / "sample.jsonl"
-    with CLEAN_DATASET_PATH.open(encoding="utf-8") as source:
-        with sample.open("w", encoding="utf-8") as target:
-            target.writelines(islice((line for line in source if line.strip()), TEST_RECORDS))
 
     reviews = Review.__table__
     with engine.connect() as connection:
@@ -151,7 +164,7 @@ def test_12k_batch_insert_into_reviews(tmp_path, monkeypatch):
                 "CREATE TEMP TABLE reviews (LIKE public.reviews INCLUDING ALL) ON COMMIT DROP"
             )
             inserted = select(reviews)
-            batches = list(ingest_reviews(connection, sample, CHUNK_SIZE))
+            batches = list(ingest_reviews(connection, prepared_sample, CHUNK_SIZE))
             assert [batch["input_records"] for batch in batches] == [5000, 5000, 2000]
             inserted_count = sum(batch["inserted_records"] for batch in batches)
             assert inserted_count > 0
@@ -165,7 +178,7 @@ def test_12k_batch_insert_into_reviews(tmp_path, monkeypatch):
                     batch["inserted_records"] + batch["duplicate_records"] + batch["rejected_records"]
                 )
 
-            replay = list(ingest_reviews(connection, sample, CHUNK_SIZE))
+            replay = list(ingest_reviews(connection, prepared_sample, CHUNK_SIZE))
             assert sum(batch["inserted_records"] for batch in replay) == 0
             assert sum(batch["duplicate_records"] for batch in replay) == (
                 TEST_RECORDS - sum(batch["rejected_records"] for batch in batches)

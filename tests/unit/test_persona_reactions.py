@@ -66,3 +66,34 @@ def test_checkpoint_reuses_validated_rounds_without_provider_calls(tmp_path):
 
     reloaded = ReactionCheckpoint(tmp_path / "pilot.sqlite3", "test")
     assert simulate_reactions(unavailable, configuration, change, coverage, checkpoint=reloaded) == initial
+
+
+def test_agent_retries_a_reaction_that_cites_unseen_evidence():
+    from foresightai.simulation.agents import react
+
+    persona = load_persona_report(PILOT_PATH).configuration().personas[0]
+    change = analyze_change("Reduce startup time.")
+    coverage = EvidenceCoverage("cohort-aspect-terms-v1", "none", 20, 0, 0, (), ())
+    replies = [
+        {"evidence_review_ids": [99999]},
+        {"evidence_review_ids": []},
+    ]
+    prompts = []
+
+    def generate(prompt):
+        prompts.append(prompt)
+        return json.dumps({
+            "stance": "neutral",
+            "strength": 2,
+            "reasoning": "There is no direct evidence for this change.",
+            "benefits": [],
+            "concerns": [],
+            "revision_reason": None,
+            **replies.pop(0),
+        })
+
+    reaction = react(generate, persona, change, coverage)
+
+    assert reaction.evidence_review_ids == []
+    assert len(prompts) == 2
+    assert prompts[0] == prompts[1]
