@@ -147,10 +147,10 @@ def test_12k_batch_insert_into_reviews(tmp_path, monkeypatch):
     with engine.connect() as connection:
         transaction = connection.begin()
         try:
-            # Rows written during this test have this transaction's row version.
-            inserted = select(reviews).where(
-                reviews.c.ingested_at == func.transaction_timestamp()
+            connection.exec_driver_sql(
+                "CREATE TEMP TABLE reviews (LIKE public.reviews INCLUDING ALL) ON COMMIT DROP"
             )
+            inserted = select(reviews)
             batches = list(ingest_reviews(connection, sample, CHUNK_SIZE))
             assert [batch["input_records"] for batch in batches] == [5000, 5000, 2000]
             inserted_count = sum(batch["inserted_records"] for batch in batches)
