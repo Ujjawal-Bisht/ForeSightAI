@@ -1,0 +1,6394 @@
+{
+  "extraction_version": "v1-222ee4318a1e9a158ba591a8d4e20131",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "vector_version": "normalized-embedding-and-sentiment-v1",
+  "sentiment_columns": [
+    "positive",
+    "negative",
+    "neutral",
+    "mixed",
+    "unknown"
+  ],
+  "sentiment_weight": 0.25,
+  "review_ids": [
+    47749,
+    47750,
+    47751,
+    47752,
+    47753,
+    47754,
+    47755,
+    47756,
+    47757,
+    47758,
+    47759,
+    47760,
+    47761,
+    47762,
+    47763,
+    47764,
+    47765,
+    47766,
+    47767,
+    47768
+  ],
+  "algorithm": "KMeans",
+  "seed": 42,
+  "n_init": 10,
+  "skipped_k": [],
+  "runs": [
+    {
+      "k": 3,
+      "inertia": 4.295666611883038,
+      "silhouette": 0.2001346796927382,
+      "assignments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        0,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "personas": [
+        {
+          "cluster": 0,
+          "review_count": 14,
+          "review_share": 0.7,
+          "sentiment_counts": {
+            "positive": 14
+          },
+          "top_aspects": [
+            [
+              "gameplay",
+              3
+            ],
+            [
+              "installation",
+              2
+            ],
+            [
+              "pricing",
+              2
+            ],
+            [
+              "accessibility",
+              1
+            ],
+            [
+              "brightness",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "can be very frustrating when struggling with gameplay",
+              1
+            ],
+            [
+              "personal difficulty playing the game well",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "easy installation",
+              2
+            ],
+            [
+              "diverse game content",
+              1
+            ],
+            [
+              "earning free and discounted real-world rewards",
+              1
+            ],
+            [
+              "easy to use software",
+              1
+            ],
+            [
+              "effective illumination",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47767,
+            47751,
+            47766
+          ]
+        },
+        {
+          "cluster": 1,
+          "review_count": 4,
+          "review_share": 0.2,
+          "sentiment_counts": {
+            "mixed": 1,
+            "negative": 2,
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "pricing",
+              2
+            ],
+            [
+              "reliability",
+              2
+            ],
+            [
+              "security",
+              2
+            ],
+            [
+              "backup functionality",
+              1
+            ],
+            [
+              "email reliability and security",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "alternative email services (gmail, hotmail) being spammed and compromised",
+              1
+            ],
+            [
+              "app is not that good compared to alternatives",
+              1
+            ],
+            [
+              "apple's high annual upgrade pricing",
+              1
+            ],
+            [
+              "felt burned by the product's poor performance",
+              1
+            ],
+            [
+              "lack of significant feature improvements in annual updates",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers competitor security software (e.g., norton)",
+              1
+            ],
+            [
+              "prefers cross stitch world app",
+              1
+            ],
+            [
+              "prefers norton over other pc security applications.",
+              1
+            ],
+            [
+              "prefers using the latest/2013 version to ensure all recent updates are captured.",
+              1
+            ],
+            [
+              "purchasing software upgrades via third-party retailers like amazon for lower prices",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47756,
+            47757,
+            47763
+          ]
+        },
+        {
+          "cluster": 2,
+          "review_count": 2,
+          "review_share": 0.1,
+          "sentiment_counts": {
+            "mixed": 2
+          },
+          "top_aspects": [
+            [
+              "content selection",
+              1
+            ],
+            [
+              "interface",
+              1
+            ],
+            [
+              "navigation",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ],
+            [
+              "reliability",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "difficult to work with and hard to learn editing functionality",
+              1
+            ],
+            [
+              "frequent, intermittent bugs and issues",
+              1
+            ],
+            [
+              "hitting 'see more' in the recorded shows section resets the position back to the beginning",
+              1
+            ],
+            [
+              "inability to consistently find shows using the search section",
+              1
+            ],
+            [
+              "interface requires scrolling through every single show sequentially instead of grouping into sections",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "categorized show sections similar to other apps",
+              1
+            ],
+            [
+              "ease of use for video editing functionality",
+              1
+            ],
+            [
+              "good selection of shows",
+              1
+            ],
+            [
+              "good value for money",
+              1
+            ],
+            [
+              "software that works reliably without frequent bugs",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47758,
+            47761
+          ]
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "inertia": 3.7086481141833465,
+      "silhouette": 0.17948536087807793,
+      "assignments": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        2,
+        2,
+        3,
+        3,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "personas": [
+        {
+          "cluster": 0,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "content selection",
+              1
+            ],
+            [
+              "interface",
+              1
+            ],
+            [
+              "navigation",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ],
+            [
+              "search functionality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "hitting 'see more' in the recorded shows section resets the position back to the beginning",
+              1
+            ],
+            [
+              "inability to consistently find shows using the search section",
+              1
+            ],
+            [
+              "interface requires scrolling through every single show sequentially instead of grouping into sections",
+              1
+            ],
+            [
+              "navigating back after selecting a show resets the scroll position to the very beginning",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "categorized show sections similar to other apps",
+              1
+            ],
+            [
+              "good selection of shows",
+              1
+            ],
+            [
+              "good value for money",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47761
+          ]
+        },
+        {
+          "cluster": 1,
+          "review_count": 13,
+          "review_share": 0.65,
+          "sentiment_counts": {
+            "negative": 1,
+            "positive": 12
+          },
+          "top_aspects": [
+            [
+              "gameplay",
+              3
+            ],
+            [
+              "pricing",
+              2
+            ],
+            [
+              "accessibility",
+              1
+            ],
+            [
+              "brightness",
+              1
+            ],
+            [
+              "content",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "app is not that good compared to alternatives",
+              1
+            ],
+            [
+              "can be very frustrating when struggling with gameplay",
+              1
+            ],
+            [
+              "personal difficulty playing the game well",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "diverse game content",
+              1
+            ],
+            [
+              "earning free and discounted real-world rewards",
+              1
+            ],
+            [
+              "effective illumination",
+              1
+            ],
+            [
+              "enjoyable gameplay",
+              1
+            ],
+            [
+              "family-friendly/kid-friendly content",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47751,
+            47767,
+            47766
+          ]
+        },
+        {
+          "cluster": 2,
+          "review_count": 3,
+          "review_share": 0.15,
+          "sentiment_counts": {
+            "mixed": 1,
+            "negative": 1,
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "pricing",
+              2
+            ],
+            [
+              "reliability",
+              2
+            ],
+            [
+              "security",
+              2
+            ],
+            [
+              "backup functionality",
+              1
+            ],
+            [
+              "email reliability and security",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "alternative email services (gmail, hotmail) being spammed and compromised",
+              1
+            ],
+            [
+              "apple's high annual upgrade pricing",
+              1
+            ],
+            [
+              "felt burned by the product's poor performance",
+              1
+            ],
+            [
+              "lack of significant feature improvements in annual updates",
+              1
+            ],
+            [
+              "product is overpriced compared to newer editions",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers competitor security software (e.g., norton)",
+              1
+            ],
+            [
+              "prefers norton over other pc security applications.",
+              1
+            ],
+            [
+              "prefers using the latest/2013 version to ensure all recent updates are captured.",
+              1
+            ],
+            [
+              "purchasing software upgrades via third-party retailers like amazon for lower prices",
+              1
+            ],
+            [
+              "secure and reliable email service for family communication",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47756,
+            47757,
+            47762
+          ]
+        },
+        {
+          "cluster": 3,
+          "review_count": 3,
+          "review_share": 0.15,
+          "sentiment_counts": {
+            "mixed": 1,
+            "positive": 2
+          },
+          "top_aspects": [
+            [
+              "installation",
+              2
+            ],
+            [
+              "usability",
+              2
+            ],
+            [
+              "compatibility",
+              1
+            ],
+            [
+              "multi-device support",
+              1
+            ],
+            [
+              "protection",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "difficult to work with and hard to learn editing functionality",
+              1
+            ],
+            [
+              "frequent, intermittent bugs and issues",
+              1
+            ],
+            [
+              "unable to fully utilize the software due to usability issues",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "easy installation",
+              2
+            ],
+            [
+              "ease of use for video editing functionality",
+              1
+            ],
+            [
+              "easy to use software",
+              1
+            ],
+            [
+              "guided setup process",
+              1
+            ],
+            [
+              "multi-device coverage (up to 3 devices)",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47759,
+            47755,
+            47758
+          ]
+        }
+      ]
+    },
+    {
+      "k": 5,
+      "inertia": 3.2107546933975777,
+      "silhouette": 0.11244518862302422,
+      "assignments": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        3,
+        3,
+        4,
+        2,
+        1,
+        4,
+        3,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "personas": [
+        {
+          "cluster": 0,
+          "review_count": 8,
+          "review_share": 0.4,
+          "sentiment_counts": {
+            "negative": 1,
+            "positive": 7
+          },
+          "top_aspects": [
+            [
+              "gameplay",
+              2
+            ],
+            [
+              "pricing",
+              2
+            ],
+            [
+              "brightness",
+              1
+            ],
+            [
+              "content availability",
+              1
+            ],
+            [
+              "free channels",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "app is not that good compared to alternatives",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "earning free and discounted real-world rewards",
+              1
+            ],
+            [
+              "effective illumination",
+              1
+            ],
+            [
+              "enjoyable gameplay",
+              1
+            ],
+            [
+              "free channel availability",
+              1
+            ],
+            [
+              "free-to-play options",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47767,
+            47766,
+            47754
+          ]
+        },
+        {
+          "cluster": 1,
+          "review_count": 5,
+          "review_share": 0.25,
+          "sentiment_counts": {
+            "positive": 5
+          },
+          "top_aspects": [
+            [
+              "accessibility",
+              1
+            ],
+            [
+              "content",
+              1
+            ],
+            [
+              "content variety",
+              1
+            ],
+            [
+              "difficulty level",
+              1
+            ],
+            [
+              "entertainment value",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "can be very frustrating when struggling with gameplay",
+              1
+            ],
+            [
+              "personal difficulty playing the game well",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "diverse game content",
+              1
+            ],
+            [
+              "family-friendly/kid-friendly content",
+              1
+            ],
+            [
+              "fun and humorous gameplay",
+              1
+            ],
+            [
+              "helping neighbors in-game",
+              1
+            ],
+            [
+              "high variety of dragons",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47753,
+            47760,
+            47765
+          ]
+        },
+        {
+          "cluster": 2,
+          "review_count": 2,
+          "review_share": 0.1,
+          "sentiment_counts": {
+            "positive": 2
+          },
+          "top_aspects": [
+            [
+              "installation",
+              2
+            ],
+            [
+              "compatibility",
+              1
+            ],
+            [
+              "multi-device support",
+              1
+            ],
+            [
+              "protection",
+              1
+            ],
+            [
+              "upsells",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "easy installation",
+              2
+            ],
+            [
+              "easy to use software",
+              1
+            ],
+            [
+              "guided setup process",
+              1
+            ],
+            [
+              "multi-device coverage (up to 3 devices)",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47755,
+            47759
+          ]
+        },
+        {
+          "cluster": 3,
+          "review_count": 3,
+          "review_share": 0.15,
+          "sentiment_counts": {
+            "mixed": 1,
+            "negative": 1,
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "pricing",
+              2
+            ],
+            [
+              "reliability",
+              2
+            ],
+            [
+              "security",
+              2
+            ],
+            [
+              "backup functionality",
+              1
+            ],
+            [
+              "email reliability and security",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "alternative email services (gmail, hotmail) being spammed and compromised",
+              1
+            ],
+            [
+              "apple's high annual upgrade pricing",
+              1
+            ],
+            [
+              "felt burned by the product's poor performance",
+              1
+            ],
+            [
+              "lack of significant feature improvements in annual updates",
+              1
+            ],
+            [
+              "product is overpriced compared to newer editions",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers competitor security software (e.g., norton)",
+              1
+            ],
+            [
+              "prefers norton over other pc security applications.",
+              1
+            ],
+            [
+              "prefers using the latest/2013 version to ensure all recent updates are captured.",
+              1
+            ],
+            [
+              "purchasing software upgrades via third-party retailers like amazon for lower prices",
+              1
+            ],
+            [
+              "secure and reliable email service for family communication",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47756,
+            47757,
+            47762
+          ]
+        },
+        {
+          "cluster": 4,
+          "review_count": 2,
+          "review_share": 0.1,
+          "sentiment_counts": {
+            "mixed": 2
+          },
+          "top_aspects": [
+            [
+              "content selection",
+              1
+            ],
+            [
+              "interface",
+              1
+            ],
+            [
+              "navigation",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ],
+            [
+              "reliability",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "difficult to work with and hard to learn editing functionality",
+              1
+            ],
+            [
+              "frequent, intermittent bugs and issues",
+              1
+            ],
+            [
+              "hitting 'see more' in the recorded shows section resets the position back to the beginning",
+              1
+            ],
+            [
+              "inability to consistently find shows using the search section",
+              1
+            ],
+            [
+              "interface requires scrolling through every single show sequentially instead of grouping into sections",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "categorized show sections similar to other apps",
+              1
+            ],
+            [
+              "ease of use for video editing functionality",
+              1
+            ],
+            [
+              "good selection of shows",
+              1
+            ],
+            [
+              "good value for money",
+              1
+            ],
+            [
+              "software that works reliably without frequent bugs",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47758,
+            47761
+          ]
+        }
+      ]
+    },
+    {
+      "k": 6,
+      "inertia": 2.729624322538573,
+      "silhouette": 0.1193640419676572,
+      "assignments": [
+        1,
+        5,
+        1,
+        1,
+        1,
+        5,
+        0,
+        2,
+        2,
+        4,
+        0,
+        1,
+        3,
+        2,
+        5,
+        1,
+        1,
+        5,
+        5,
+        5
+      ],
+      "personas": [
+        {
+          "cluster": 0,
+          "review_count": 2,
+          "review_share": 0.1,
+          "sentiment_counts": {
+            "positive": 2
+          },
+          "top_aspects": [
+            [
+              "installation",
+              2
+            ],
+            [
+              "compatibility",
+              1
+            ],
+            [
+              "multi-device support",
+              1
+            ],
+            [
+              "protection",
+              1
+            ],
+            [
+              "upsells",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "easy installation",
+              2
+            ],
+            [
+              "easy to use software",
+              1
+            ],
+            [
+              "guided setup process",
+              1
+            ],
+            [
+              "multi-device coverage (up to 3 devices)",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47755,
+            47759
+          ]
+        },
+        {
+          "cluster": 1,
+          "review_count": 7,
+          "review_share": 0.35,
+          "sentiment_counts": {
+            "positive": 7
+          },
+          "top_aspects": [
+            [
+              "gameplay",
+              3
+            ],
+            [
+              "accessibility",
+              1
+            ],
+            [
+              "content",
+              1
+            ],
+            [
+              "content variety",
+              1
+            ],
+            [
+              "difficulty level",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "can be very frustrating when struggling with gameplay",
+              1
+            ],
+            [
+              "personal difficulty playing the game well",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "diverse game content",
+              1
+            ],
+            [
+              "earning free and discounted real-world rewards",
+              1
+            ],
+            [
+              "enjoyable gameplay",
+              1
+            ],
+            [
+              "family-friendly/kid-friendly content",
+              1
+            ],
+            [
+              "free-to-play options",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47753,
+            47751,
+            47760
+          ]
+        },
+        {
+          "cluster": 2,
+          "review_count": 3,
+          "review_share": 0.15,
+          "sentiment_counts": {
+            "mixed": 1,
+            "negative": 1,
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "pricing",
+              2
+            ],
+            [
+              "reliability",
+              2
+            ],
+            [
+              "security",
+              2
+            ],
+            [
+              "backup functionality",
+              1
+            ],
+            [
+              "email reliability and security",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "alternative email services (gmail, hotmail) being spammed and compromised",
+              1
+            ],
+            [
+              "apple's high annual upgrade pricing",
+              1
+            ],
+            [
+              "felt burned by the product's poor performance",
+              1
+            ],
+            [
+              "lack of significant feature improvements in annual updates",
+              1
+            ],
+            [
+              "product is overpriced compared to newer editions",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers competitor security software (e.g., norton)",
+              1
+            ],
+            [
+              "prefers norton over other pc security applications.",
+              1
+            ],
+            [
+              "prefers using the latest/2013 version to ensure all recent updates are captured.",
+              1
+            ],
+            [
+              "purchasing software upgrades via third-party retailers like amazon for lower prices",
+              1
+            ],
+            [
+              "secure and reliable email service for family communication",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47756,
+            47757,
+            47762
+          ]
+        },
+        {
+          "cluster": 3,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "content selection",
+              1
+            ],
+            [
+              "interface",
+              1
+            ],
+            [
+              "navigation",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ],
+            [
+              "search functionality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "hitting 'see more' in the recorded shows section resets the position back to the beginning",
+              1
+            ],
+            [
+              "inability to consistently find shows using the search section",
+              1
+            ],
+            [
+              "interface requires scrolling through every single show sequentially instead of grouping into sections",
+              1
+            ],
+            [
+              "navigating back after selecting a show resets the scroll position to the very beginning",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "categorized show sections similar to other apps",
+              1
+            ],
+            [
+              "good selection of shows",
+              1
+            ],
+            [
+              "good value for money",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47761
+          ]
+        },
+        {
+          "cluster": 4,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "reliability",
+              1
+            ],
+            [
+              "usability",
+              1
+            ],
+            [
+              "video transfer functionality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "difficult to work with and hard to learn editing functionality",
+              1
+            ],
+            [
+              "frequent, intermittent bugs and issues",
+              1
+            ],
+            [
+              "unable to fully utilize the software due to usability issues",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "ease of use for video editing functionality",
+              1
+            ],
+            [
+              "software that works reliably without frequent bugs",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47758
+          ]
+        },
+        {
+          "cluster": 5,
+          "review_count": 6,
+          "review_share": 0.3,
+          "sentiment_counts": {
+            "negative": 1,
+            "positive": 5
+          },
+          "top_aspects": [
+            [
+              "brightness",
+              1
+            ],
+            [
+              "content availability",
+              1
+            ],
+            [
+              "free channels",
+              1
+            ],
+            [
+              "functionality",
+              1
+            ],
+            [
+              "overall product",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "app is not that good compared to alternatives",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "effective illumination",
+              1
+            ],
+            [
+              "free channel availability",
+              1
+            ],
+            [
+              "prefers cross stitch world app",
+              1
+            ],
+            [
+              "watching the voice anytime",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47767,
+            47766,
+            47754
+          ]
+        }
+      ]
+    },
+    {
+      "k": 7,
+      "inertia": 2.3500893309194666,
+      "silhouette": 0.11806783533268565,
+      "assignments": [
+        0,
+        5,
+        0,
+        0,
+        0,
+        5,
+        4,
+        1,
+        1,
+        6,
+        4,
+        0,
+        3,
+        2,
+        0,
+        0,
+        0,
+        5,
+        5,
+        5
+      ],
+      "personas": [
+        {
+          "cluster": 0,
+          "review_count": 8,
+          "review_share": 0.4,
+          "sentiment_counts": {
+            "negative": 1,
+            "positive": 7
+          },
+          "top_aspects": [
+            [
+              "gameplay",
+              3
+            ],
+            [
+              "accessibility",
+              1
+            ],
+            [
+              "content",
+              1
+            ],
+            [
+              "content variety",
+              1
+            ],
+            [
+              "difficulty level",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "app is not that good compared to alternatives",
+              1
+            ],
+            [
+              "can be very frustrating when struggling with gameplay",
+              1
+            ],
+            [
+              "personal difficulty playing the game well",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "diverse game content",
+              1
+            ],
+            [
+              "earning free and discounted real-world rewards",
+              1
+            ],
+            [
+              "enjoyable gameplay",
+              1
+            ],
+            [
+              "family-friendly/kid-friendly content",
+              1
+            ],
+            [
+              "free-to-play options",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47753,
+            47751,
+            47760
+          ]
+        },
+        {
+          "cluster": 1,
+          "review_count": 2,
+          "review_share": 0.1,
+          "sentiment_counts": {
+            "negative": 1,
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "reliability",
+              2
+            ],
+            [
+              "security",
+              2
+            ],
+            [
+              "pricing",
+              1
+            ],
+            [
+              "version relevance",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "felt burned by the product's poor performance",
+              1
+            ],
+            [
+              "product is overpriced compared to newer editions",
+              1
+            ],
+            [
+              "the 2011 version is outdated and lacks recent updates.",
+              1
+            ],
+            [
+              "too many bugs, glitches, and issues with this version",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers competitor security software (e.g., norton)",
+              1
+            ],
+            [
+              "prefers norton over other pc security applications.",
+              1
+            ],
+            [
+              "prefers using the latest/2013 version to ensure all recent updates are captured.",
+              1
+            ],
+            [
+              "values reliable, bug-free pc protection",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47756,
+            47757
+          ]
+        },
+        {
+          "cluster": 2,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "backup functionality",
+              1
+            ],
+            [
+              "email reliability and security",
+              1
+            ],
+            [
+              "feature updates",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "alternative email services (gmail, hotmail) being spammed and compromised",
+              1
+            ],
+            [
+              "apple's high annual upgrade pricing",
+              1
+            ],
+            [
+              "lack of significant feature improvements in annual updates",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "purchasing software upgrades via third-party retailers like amazon for lower prices",
+              1
+            ],
+            [
+              "secure and reliable email service for family communication",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47762
+          ]
+        },
+        {
+          "cluster": 3,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "content selection",
+              1
+            ],
+            [
+              "interface",
+              1
+            ],
+            [
+              "navigation",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ],
+            [
+              "search functionality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "hitting 'see more' in the recorded shows section resets the position back to the beginning",
+              1
+            ],
+            [
+              "inability to consistently find shows using the search section",
+              1
+            ],
+            [
+              "interface requires scrolling through every single show sequentially instead of grouping into sections",
+              1
+            ],
+            [
+              "navigating back after selecting a show resets the scroll position to the very beginning",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "categorized show sections similar to other apps",
+              1
+            ],
+            [
+              "good selection of shows",
+              1
+            ],
+            [
+              "good value for money",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47761
+          ]
+        },
+        {
+          "cluster": 4,
+          "review_count": 2,
+          "review_share": 0.1,
+          "sentiment_counts": {
+            "positive": 2
+          },
+          "top_aspects": [
+            [
+              "installation",
+              2
+            ],
+            [
+              "compatibility",
+              1
+            ],
+            [
+              "multi-device support",
+              1
+            ],
+            [
+              "protection",
+              1
+            ],
+            [
+              "upsells",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "easy installation",
+              2
+            ],
+            [
+              "easy to use software",
+              1
+            ],
+            [
+              "guided setup process",
+              1
+            ],
+            [
+              "multi-device coverage (up to 3 devices)",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47755,
+            47759
+          ]
+        },
+        {
+          "cluster": 5,
+          "review_count": 5,
+          "review_share": 0.25,
+          "sentiment_counts": {
+            "positive": 5
+          },
+          "top_aspects": [
+            [
+              "brightness",
+              1
+            ],
+            [
+              "content availability",
+              1
+            ],
+            [
+              "free channels",
+              1
+            ],
+            [
+              "functionality",
+              1
+            ],
+            [
+              "overall product",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "effective illumination",
+              1
+            ],
+            [
+              "free channel availability",
+              1
+            ],
+            [
+              "watching the voice anytime",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47767,
+            47766,
+            47754
+          ]
+        },
+        {
+          "cluster": 6,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "reliability",
+              1
+            ],
+            [
+              "usability",
+              1
+            ],
+            [
+              "video transfer functionality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "difficult to work with and hard to learn editing functionality",
+              1
+            ],
+            [
+              "frequent, intermittent bugs and issues",
+              1
+            ],
+            [
+              "unable to fully utilize the software due to usability issues",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "ease of use for video editing functionality",
+              1
+            ],
+            [
+              "software that works reliably without frequent bugs",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47758
+          ]
+        }
+      ]
+    },
+    {
+      "k": 8,
+      "inertia": 1.9133890607671187,
+      "silhouette": 0.13244252667155457,
+      "assignments": [
+        3,
+        1,
+        3,
+        3,
+        3,
+        1,
+        4,
+        2,
+        2,
+        7,
+        4,
+        3,
+        0,
+        5,
+        6,
+        3,
+        3,
+        1,
+        1,
+        1
+      ],
+      "personas": [
+        {
+          "cluster": 0,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "content selection",
+              1
+            ],
+            [
+              "interface",
+              1
+            ],
+            [
+              "navigation",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ],
+            [
+              "search functionality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "hitting 'see more' in the recorded shows section resets the position back to the beginning",
+              1
+            ],
+            [
+              "inability to consistently find shows using the search section",
+              1
+            ],
+            [
+              "interface requires scrolling through every single show sequentially instead of grouping into sections",
+              1
+            ],
+            [
+              "navigating back after selecting a show resets the scroll position to the very beginning",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "categorized show sections similar to other apps",
+              1
+            ],
+            [
+              "good selection of shows",
+              1
+            ],
+            [
+              "good value for money",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47761
+          ]
+        },
+        {
+          "cluster": 1,
+          "review_count": 5,
+          "review_share": 0.25,
+          "sentiment_counts": {
+            "positive": 5
+          },
+          "top_aspects": [
+            [
+              "brightness",
+              1
+            ],
+            [
+              "content availability",
+              1
+            ],
+            [
+              "free channels",
+              1
+            ],
+            [
+              "functionality",
+              1
+            ],
+            [
+              "overall product",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "effective illumination",
+              1
+            ],
+            [
+              "free channel availability",
+              1
+            ],
+            [
+              "watching the voice anytime",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47767,
+            47766,
+            47754
+          ]
+        },
+        {
+          "cluster": 2,
+          "review_count": 2,
+          "review_share": 0.1,
+          "sentiment_counts": {
+            "negative": 1,
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "reliability",
+              2
+            ],
+            [
+              "security",
+              2
+            ],
+            [
+              "pricing",
+              1
+            ],
+            [
+              "version relevance",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "felt burned by the product's poor performance",
+              1
+            ],
+            [
+              "product is overpriced compared to newer editions",
+              1
+            ],
+            [
+              "the 2011 version is outdated and lacks recent updates.",
+              1
+            ],
+            [
+              "too many bugs, glitches, and issues with this version",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers competitor security software (e.g., norton)",
+              1
+            ],
+            [
+              "prefers norton over other pc security applications.",
+              1
+            ],
+            [
+              "prefers using the latest/2013 version to ensure all recent updates are captured.",
+              1
+            ],
+            [
+              "values reliable, bug-free pc protection",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47756,
+            47757
+          ]
+        },
+        {
+          "cluster": 3,
+          "review_count": 7,
+          "review_share": 0.35,
+          "sentiment_counts": {
+            "positive": 7
+          },
+          "top_aspects": [
+            [
+              "gameplay",
+              3
+            ],
+            [
+              "accessibility",
+              1
+            ],
+            [
+              "content",
+              1
+            ],
+            [
+              "content variety",
+              1
+            ],
+            [
+              "difficulty level",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "can be very frustrating when struggling with gameplay",
+              1
+            ],
+            [
+              "personal difficulty playing the game well",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "diverse game content",
+              1
+            ],
+            [
+              "earning free and discounted real-world rewards",
+              1
+            ],
+            [
+              "enjoyable gameplay",
+              1
+            ],
+            [
+              "family-friendly/kid-friendly content",
+              1
+            ],
+            [
+              "free-to-play options",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47753,
+            47751,
+            47760
+          ]
+        },
+        {
+          "cluster": 4,
+          "review_count": 2,
+          "review_share": 0.1,
+          "sentiment_counts": {
+            "positive": 2
+          },
+          "top_aspects": [
+            [
+              "installation",
+              2
+            ],
+            [
+              "compatibility",
+              1
+            ],
+            [
+              "multi-device support",
+              1
+            ],
+            [
+              "protection",
+              1
+            ],
+            [
+              "upsells",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "easy installation",
+              2
+            ],
+            [
+              "easy to use software",
+              1
+            ],
+            [
+              "guided setup process",
+              1
+            ],
+            [
+              "multi-device coverage (up to 3 devices)",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47755,
+            47759
+          ]
+        },
+        {
+          "cluster": 5,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "backup functionality",
+              1
+            ],
+            [
+              "email reliability and security",
+              1
+            ],
+            [
+              "feature updates",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "alternative email services (gmail, hotmail) being spammed and compromised",
+              1
+            ],
+            [
+              "apple's high annual upgrade pricing",
+              1
+            ],
+            [
+              "lack of significant feature improvements in annual updates",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "purchasing software upgrades via third-party retailers like amazon for lower prices",
+              1
+            ],
+            [
+              "secure and reliable email service for family communication",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47762
+          ]
+        },
+        {
+          "cluster": 6,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "negative": 1
+          },
+          "top_aspects": [
+            [
+              "overall quality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "app is not that good compared to alternatives",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers cross stitch world app",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47763
+          ]
+        },
+        {
+          "cluster": 7,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "reliability",
+              1
+            ],
+            [
+              "usability",
+              1
+            ],
+            [
+              "video transfer functionality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "difficult to work with and hard to learn editing functionality",
+              1
+            ],
+            [
+              "frequent, intermittent bugs and issues",
+              1
+            ],
+            [
+              "unable to fully utilize the software due to usability issues",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "ease of use for video editing functionality",
+              1
+            ],
+            [
+              "software that works reliably without frequent bugs",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47758
+          ]
+        }
+      ]
+    },
+    {
+      "k": 9,
+      "inertia": 1.5765695655084508,
+      "silhouette": 0.14071323975257152,
+      "assignments": [
+        7,
+        0,
+        3,
+        3,
+        3,
+        0,
+        6,
+        1,
+        1,
+        4,
+        6,
+        3,
+        2,
+        8,
+        5,
+        3,
+        3,
+        0,
+        0,
+        0
+      ],
+      "personas": [
+        {
+          "cluster": 0,
+          "review_count": 5,
+          "review_share": 0.25,
+          "sentiment_counts": {
+            "positive": 5
+          },
+          "top_aspects": [
+            [
+              "brightness",
+              1
+            ],
+            [
+              "content availability",
+              1
+            ],
+            [
+              "free channels",
+              1
+            ],
+            [
+              "functionality",
+              1
+            ],
+            [
+              "overall product",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "effective illumination",
+              1
+            ],
+            [
+              "free channel availability",
+              1
+            ],
+            [
+              "watching the voice anytime",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47767,
+            47766,
+            47754
+          ]
+        },
+        {
+          "cluster": 1,
+          "review_count": 2,
+          "review_share": 0.1,
+          "sentiment_counts": {
+            "negative": 1,
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "reliability",
+              2
+            ],
+            [
+              "security",
+              2
+            ],
+            [
+              "pricing",
+              1
+            ],
+            [
+              "version relevance",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "felt burned by the product's poor performance",
+              1
+            ],
+            [
+              "product is overpriced compared to newer editions",
+              1
+            ],
+            [
+              "the 2011 version is outdated and lacks recent updates.",
+              1
+            ],
+            [
+              "too many bugs, glitches, and issues with this version",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers competitor security software (e.g., norton)",
+              1
+            ],
+            [
+              "prefers norton over other pc security applications.",
+              1
+            ],
+            [
+              "prefers using the latest/2013 version to ensure all recent updates are captured.",
+              1
+            ],
+            [
+              "values reliable, bug-free pc protection",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47756,
+            47757
+          ]
+        },
+        {
+          "cluster": 2,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "content selection",
+              1
+            ],
+            [
+              "interface",
+              1
+            ],
+            [
+              "navigation",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ],
+            [
+              "search functionality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "hitting 'see more' in the recorded shows section resets the position back to the beginning",
+              1
+            ],
+            [
+              "inability to consistently find shows using the search section",
+              1
+            ],
+            [
+              "interface requires scrolling through every single show sequentially instead of grouping into sections",
+              1
+            ],
+            [
+              "navigating back after selecting a show resets the scroll position to the very beginning",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "categorized show sections similar to other apps",
+              1
+            ],
+            [
+              "good selection of shows",
+              1
+            ],
+            [
+              "good value for money",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47761
+          ]
+        },
+        {
+          "cluster": 3,
+          "review_count": 6,
+          "review_share": 0.3,
+          "sentiment_counts": {
+            "positive": 6
+          },
+          "top_aspects": [
+            [
+              "gameplay",
+              3
+            ],
+            [
+              "accessibility",
+              1
+            ],
+            [
+              "content",
+              1
+            ],
+            [
+              "content variety",
+              1
+            ],
+            [
+              "difficulty level",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "can be very frustrating when struggling with gameplay",
+              1
+            ],
+            [
+              "personal difficulty playing the game well",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "diverse game content",
+              1
+            ],
+            [
+              "earning free and discounted real-world rewards",
+              1
+            ],
+            [
+              "enjoyable gameplay",
+              1
+            ],
+            [
+              "family-friendly/kid-friendly content",
+              1
+            ],
+            [
+              "free-to-play options",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47753,
+            47751,
+            47760
+          ]
+        },
+        {
+          "cluster": 4,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "reliability",
+              1
+            ],
+            [
+              "usability",
+              1
+            ],
+            [
+              "video transfer functionality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "difficult to work with and hard to learn editing functionality",
+              1
+            ],
+            [
+              "frequent, intermittent bugs and issues",
+              1
+            ],
+            [
+              "unable to fully utilize the software due to usability issues",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "ease of use for video editing functionality",
+              1
+            ],
+            [
+              "software that works reliably without frequent bugs",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47758
+          ]
+        },
+        {
+          "cluster": 5,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "negative": 1
+          },
+          "top_aspects": [
+            [
+              "overall quality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "app is not that good compared to alternatives",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers cross stitch world app",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47763
+          ]
+        },
+        {
+          "cluster": 6,
+          "review_count": 2,
+          "review_share": 0.1,
+          "sentiment_counts": {
+            "positive": 2
+          },
+          "top_aspects": [
+            [
+              "installation",
+              2
+            ],
+            [
+              "compatibility",
+              1
+            ],
+            [
+              "multi-device support",
+              1
+            ],
+            [
+              "protection",
+              1
+            ],
+            [
+              "upsells",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "easy installation",
+              2
+            ],
+            [
+              "easy to use software",
+              1
+            ],
+            [
+              "guided setup process",
+              1
+            ],
+            [
+              "multi-device coverage (up to 3 devices)",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47755,
+            47759
+          ]
+        },
+        {
+          "cluster": 7,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "social interactions",
+              1
+            ],
+            [
+              "town building mechanics",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "helping neighbors in-game",
+              1
+            ],
+            [
+              "progression by earning money and buying buildings",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47749
+          ]
+        },
+        {
+          "cluster": 8,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "backup functionality",
+              1
+            ],
+            [
+              "email reliability and security",
+              1
+            ],
+            [
+              "feature updates",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "alternative email services (gmail, hotmail) being spammed and compromised",
+              1
+            ],
+            [
+              "apple's high annual upgrade pricing",
+              1
+            ],
+            [
+              "lack of significant feature improvements in annual updates",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "purchasing software upgrades via third-party retailers like amazon for lower prices",
+              1
+            ],
+            [
+              "secure and reliable email service for family communication",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47762
+          ]
+        }
+      ]
+    },
+    {
+      "k": 10,
+      "inertia": 1.316291131353659,
+      "silhouette": 0.13881949764244456,
+      "assignments": [
+        6,
+        2,
+        1,
+        1,
+        1,
+        2,
+        7,
+        3,
+        3,
+        5,
+        7,
+        1,
+        4,
+        0,
+        9,
+        8,
+        1,
+        2,
+        2,
+        8
+      ],
+      "personas": [
+        {
+          "cluster": 0,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "backup functionality",
+              1
+            ],
+            [
+              "email reliability and security",
+              1
+            ],
+            [
+              "feature updates",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "alternative email services (gmail, hotmail) being spammed and compromised",
+              1
+            ],
+            [
+              "apple's high annual upgrade pricing",
+              1
+            ],
+            [
+              "lack of significant feature improvements in annual updates",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "purchasing software upgrades via third-party retailers like amazon for lower prices",
+              1
+            ],
+            [
+              "secure and reliable email service for family communication",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47762
+          ]
+        },
+        {
+          "cluster": 1,
+          "review_count": 5,
+          "review_share": 0.25,
+          "sentiment_counts": {
+            "positive": 5
+          },
+          "top_aspects": [
+            [
+              "gameplay",
+              2
+            ],
+            [
+              "accessibility",
+              1
+            ],
+            [
+              "content",
+              1
+            ],
+            [
+              "content variety",
+              1
+            ],
+            [
+              "difficulty level",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "can be very frustrating when struggling with gameplay",
+              1
+            ],
+            [
+              "personal difficulty playing the game well",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "diverse game content",
+              1
+            ],
+            [
+              "enjoyable gameplay",
+              1
+            ],
+            [
+              "family-friendly/kid-friendly content",
+              1
+            ],
+            [
+              "fun and humorous gameplay",
+              1
+            ],
+            [
+              "high variety of dragons",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47753,
+            47760,
+            47751
+          ]
+        },
+        {
+          "cluster": 2,
+          "review_count": 4,
+          "review_share": 0.2,
+          "sentiment_counts": {
+            "positive": 4
+          },
+          "top_aspects": [
+            [
+              "brightness",
+              1
+            ],
+            [
+              "content availability",
+              1
+            ],
+            [
+              "functionality",
+              1
+            ],
+            [
+              "overall product",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "effective illumination",
+              1
+            ],
+            [
+              "watching the voice anytime",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47767,
+            47766,
+            47754
+          ]
+        },
+        {
+          "cluster": 3,
+          "review_count": 2,
+          "review_share": 0.1,
+          "sentiment_counts": {
+            "negative": 1,
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "reliability",
+              2
+            ],
+            [
+              "security",
+              2
+            ],
+            [
+              "pricing",
+              1
+            ],
+            [
+              "version relevance",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "felt burned by the product's poor performance",
+              1
+            ],
+            [
+              "product is overpriced compared to newer editions",
+              1
+            ],
+            [
+              "the 2011 version is outdated and lacks recent updates.",
+              1
+            ],
+            [
+              "too many bugs, glitches, and issues with this version",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers competitor security software (e.g., norton)",
+              1
+            ],
+            [
+              "prefers norton over other pc security applications.",
+              1
+            ],
+            [
+              "prefers using the latest/2013 version to ensure all recent updates are captured.",
+              1
+            ],
+            [
+              "values reliable, bug-free pc protection",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47756,
+            47757
+          ]
+        },
+        {
+          "cluster": 4,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "content selection",
+              1
+            ],
+            [
+              "interface",
+              1
+            ],
+            [
+              "navigation",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ],
+            [
+              "search functionality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "hitting 'see more' in the recorded shows section resets the position back to the beginning",
+              1
+            ],
+            [
+              "inability to consistently find shows using the search section",
+              1
+            ],
+            [
+              "interface requires scrolling through every single show sequentially instead of grouping into sections",
+              1
+            ],
+            [
+              "navigating back after selecting a show resets the scroll position to the very beginning",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "categorized show sections similar to other apps",
+              1
+            ],
+            [
+              "good selection of shows",
+              1
+            ],
+            [
+              "good value for money",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47761
+          ]
+        },
+        {
+          "cluster": 5,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "reliability",
+              1
+            ],
+            [
+              "usability",
+              1
+            ],
+            [
+              "video transfer functionality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "difficult to work with and hard to learn editing functionality",
+              1
+            ],
+            [
+              "frequent, intermittent bugs and issues",
+              1
+            ],
+            [
+              "unable to fully utilize the software due to usability issues",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "ease of use for video editing functionality",
+              1
+            ],
+            [
+              "software that works reliably without frequent bugs",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47758
+          ]
+        },
+        {
+          "cluster": 6,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "social interactions",
+              1
+            ],
+            [
+              "town building mechanics",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "helping neighbors in-game",
+              1
+            ],
+            [
+              "progression by earning money and buying buildings",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47749
+          ]
+        },
+        {
+          "cluster": 7,
+          "review_count": 2,
+          "review_share": 0.1,
+          "sentiment_counts": {
+            "positive": 2
+          },
+          "top_aspects": [
+            [
+              "installation",
+              2
+            ],
+            [
+              "compatibility",
+              1
+            ],
+            [
+              "multi-device support",
+              1
+            ],
+            [
+              "protection",
+              1
+            ],
+            [
+              "upsells",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "easy installation",
+              2
+            ],
+            [
+              "easy to use software",
+              1
+            ],
+            [
+              "guided setup process",
+              1
+            ],
+            [
+              "multi-device coverage (up to 3 devices)",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47755,
+            47759
+          ]
+        },
+        {
+          "cluster": 8,
+          "review_count": 2,
+          "review_share": 0.1,
+          "sentiment_counts": {
+            "positive": 2
+          },
+          "top_aspects": [
+            [
+              "pricing",
+              2
+            ],
+            [
+              "free channels",
+              1
+            ],
+            [
+              "gameplay",
+              1
+            ],
+            [
+              "rewards program",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "earning free and discounted real-world rewards",
+              1
+            ],
+            [
+              "free channel availability",
+              1
+            ],
+            [
+              "free-to-play options",
+              1
+            ],
+            [
+              "playing blackjack and slots",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47764,
+            47768
+          ]
+        },
+        {
+          "cluster": 9,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "negative": 1
+          },
+          "top_aspects": [
+            [
+              "overall quality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "app is not that good compared to alternatives",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers cross stitch world app",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47763
+          ]
+        }
+      ]
+    },
+    {
+      "k": 11,
+      "inertia": 1.1184000826014109,
+      "silhouette": 0.12335336051639356,
+      "assignments": [
+        7,
+        1,
+        2,
+        9,
+        2,
+        1,
+        0,
+        5,
+        5,
+        4,
+        0,
+        2,
+        3,
+        6,
+        8,
+        2,
+        2,
+        1,
+        1,
+        10
+      ],
+      "personas": [
+        {
+          "cluster": 0,
+          "review_count": 2,
+          "review_share": 0.1,
+          "sentiment_counts": {
+            "positive": 2
+          },
+          "top_aspects": [
+            [
+              "installation",
+              2
+            ],
+            [
+              "compatibility",
+              1
+            ],
+            [
+              "multi-device support",
+              1
+            ],
+            [
+              "protection",
+              1
+            ],
+            [
+              "upsells",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "easy installation",
+              2
+            ],
+            [
+              "easy to use software",
+              1
+            ],
+            [
+              "guided setup process",
+              1
+            ],
+            [
+              "multi-device coverage (up to 3 devices)",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47755,
+            47759
+          ]
+        },
+        {
+          "cluster": 1,
+          "review_count": 4,
+          "review_share": 0.2,
+          "sentiment_counts": {
+            "positive": 4
+          },
+          "top_aspects": [
+            [
+              "brightness",
+              1
+            ],
+            [
+              "content availability",
+              1
+            ],
+            [
+              "functionality",
+              1
+            ],
+            [
+              "overall product",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "effective illumination",
+              1
+            ],
+            [
+              "watching the voice anytime",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47767,
+            47766,
+            47754
+          ]
+        },
+        {
+          "cluster": 2,
+          "review_count": 5,
+          "review_share": 0.25,
+          "sentiment_counts": {
+            "positive": 5
+          },
+          "top_aspects": [
+            [
+              "gameplay",
+              2
+            ],
+            [
+              "content variety",
+              1
+            ],
+            [
+              "difficulty level",
+              1
+            ],
+            [
+              "entertainment value",
+              1
+            ],
+            [
+              "gameplay depth",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "can be very frustrating when struggling with gameplay",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "diverse game content",
+              1
+            ],
+            [
+              "earning free and discounted real-world rewards",
+              1
+            ],
+            [
+              "enjoyable gameplay",
+              1
+            ],
+            [
+              "free-to-play options",
+              1
+            ],
+            [
+              "fun and humorous gameplay",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47753,
+            47751,
+            47760
+          ]
+        },
+        {
+          "cluster": 3,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "content selection",
+              1
+            ],
+            [
+              "interface",
+              1
+            ],
+            [
+              "navigation",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ],
+            [
+              "search functionality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "hitting 'see more' in the recorded shows section resets the position back to the beginning",
+              1
+            ],
+            [
+              "inability to consistently find shows using the search section",
+              1
+            ],
+            [
+              "interface requires scrolling through every single show sequentially instead of grouping into sections",
+              1
+            ],
+            [
+              "navigating back after selecting a show resets the scroll position to the very beginning",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "categorized show sections similar to other apps",
+              1
+            ],
+            [
+              "good selection of shows",
+              1
+            ],
+            [
+              "good value for money",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47761
+          ]
+        },
+        {
+          "cluster": 4,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "reliability",
+              1
+            ],
+            [
+              "usability",
+              1
+            ],
+            [
+              "video transfer functionality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "difficult to work with and hard to learn editing functionality",
+              1
+            ],
+            [
+              "frequent, intermittent bugs and issues",
+              1
+            ],
+            [
+              "unable to fully utilize the software due to usability issues",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "ease of use for video editing functionality",
+              1
+            ],
+            [
+              "software that works reliably without frequent bugs",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47758
+          ]
+        },
+        {
+          "cluster": 5,
+          "review_count": 2,
+          "review_share": 0.1,
+          "sentiment_counts": {
+            "negative": 1,
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "reliability",
+              2
+            ],
+            [
+              "security",
+              2
+            ],
+            [
+              "pricing",
+              1
+            ],
+            [
+              "version relevance",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "felt burned by the product's poor performance",
+              1
+            ],
+            [
+              "product is overpriced compared to newer editions",
+              1
+            ],
+            [
+              "the 2011 version is outdated and lacks recent updates.",
+              1
+            ],
+            [
+              "too many bugs, glitches, and issues with this version",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers competitor security software (e.g., norton)",
+              1
+            ],
+            [
+              "prefers norton over other pc security applications.",
+              1
+            ],
+            [
+              "prefers using the latest/2013 version to ensure all recent updates are captured.",
+              1
+            ],
+            [
+              "values reliable, bug-free pc protection",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47756,
+            47757
+          ]
+        },
+        {
+          "cluster": 6,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "backup functionality",
+              1
+            ],
+            [
+              "email reliability and security",
+              1
+            ],
+            [
+              "feature updates",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "alternative email services (gmail, hotmail) being spammed and compromised",
+              1
+            ],
+            [
+              "apple's high annual upgrade pricing",
+              1
+            ],
+            [
+              "lack of significant feature improvements in annual updates",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "purchasing software upgrades via third-party retailers like amazon for lower prices",
+              1
+            ],
+            [
+              "secure and reliable email service for family communication",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47762
+          ]
+        },
+        {
+          "cluster": 7,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "social interactions",
+              1
+            ],
+            [
+              "town building mechanics",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "helping neighbors in-game",
+              1
+            ],
+            [
+              "progression by earning money and buying buildings",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47749
+          ]
+        },
+        {
+          "cluster": 8,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "negative": 1
+          },
+          "top_aspects": [
+            [
+              "overall quality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "app is not that good compared to alternatives",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers cross stitch world app",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47763
+          ]
+        },
+        {
+          "cluster": 9,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "accessibility",
+              1
+            ],
+            [
+              "content",
+              1
+            ],
+            [
+              "gameplay",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "personal difficulty playing the game well",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "family-friendly/kid-friendly content",
+              1
+            ],
+            [
+              "nik wallenda character or content",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47752
+          ]
+        },
+        {
+          "cluster": 10,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "free channels",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "free channel availability",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47768
+          ]
+        }
+      ]
+    },
+    {
+      "k": 12,
+      "inertia": 0.9223936998833888,
+      "silhouette": 0.10634868793263845,
+      "assignments": [
+        8,
+        1,
+        7,
+        4,
+        7,
+        1,
+        5,
+        0,
+        9,
+        6,
+        5,
+        7,
+        2,
+        3,
+        10,
+        7,
+        7,
+        1,
+        1,
+        11
+      ],
+      "personas": [
+        {
+          "cluster": 0,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "negative": 1
+          },
+          "top_aspects": [
+            [
+              "pricing",
+              1
+            ],
+            [
+              "reliability",
+              1
+            ],
+            [
+              "security",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "felt burned by the product's poor performance",
+              1
+            ],
+            [
+              "product is overpriced compared to newer editions",
+              1
+            ],
+            [
+              "too many bugs, glitches, and issues with this version",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers competitor security software (e.g., norton)",
+              1
+            ],
+            [
+              "values reliable, bug-free pc protection",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47756
+          ]
+        },
+        {
+          "cluster": 1,
+          "review_count": 4,
+          "review_share": 0.2,
+          "sentiment_counts": {
+            "positive": 4
+          },
+          "top_aspects": [
+            [
+              "brightness",
+              1
+            ],
+            [
+              "content availability",
+              1
+            ],
+            [
+              "functionality",
+              1
+            ],
+            [
+              "overall product",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "effective illumination",
+              1
+            ],
+            [
+              "watching the voice anytime",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47767,
+            47766,
+            47754
+          ]
+        },
+        {
+          "cluster": 2,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "content selection",
+              1
+            ],
+            [
+              "interface",
+              1
+            ],
+            [
+              "navigation",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ],
+            [
+              "search functionality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "hitting 'see more' in the recorded shows section resets the position back to the beginning",
+              1
+            ],
+            [
+              "inability to consistently find shows using the search section",
+              1
+            ],
+            [
+              "interface requires scrolling through every single show sequentially instead of grouping into sections",
+              1
+            ],
+            [
+              "navigating back after selecting a show resets the scroll position to the very beginning",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "categorized show sections similar to other apps",
+              1
+            ],
+            [
+              "good selection of shows",
+              1
+            ],
+            [
+              "good value for money",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47761
+          ]
+        },
+        {
+          "cluster": 3,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "backup functionality",
+              1
+            ],
+            [
+              "email reliability and security",
+              1
+            ],
+            [
+              "feature updates",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "alternative email services (gmail, hotmail) being spammed and compromised",
+              1
+            ],
+            [
+              "apple's high annual upgrade pricing",
+              1
+            ],
+            [
+              "lack of significant feature improvements in annual updates",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "purchasing software upgrades via third-party retailers like amazon for lower prices",
+              1
+            ],
+            [
+              "secure and reliable email service for family communication",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47762
+          ]
+        },
+        {
+          "cluster": 4,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "accessibility",
+              1
+            ],
+            [
+              "content",
+              1
+            ],
+            [
+              "gameplay",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "personal difficulty playing the game well",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "family-friendly/kid-friendly content",
+              1
+            ],
+            [
+              "nik wallenda character or content",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47752
+          ]
+        },
+        {
+          "cluster": 5,
+          "review_count": 2,
+          "review_share": 0.1,
+          "sentiment_counts": {
+            "positive": 2
+          },
+          "top_aspects": [
+            [
+              "installation",
+              2
+            ],
+            [
+              "compatibility",
+              1
+            ],
+            [
+              "multi-device support",
+              1
+            ],
+            [
+              "protection",
+              1
+            ],
+            [
+              "upsells",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "easy installation",
+              2
+            ],
+            [
+              "easy to use software",
+              1
+            ],
+            [
+              "guided setup process",
+              1
+            ],
+            [
+              "multi-device coverage (up to 3 devices)",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47755,
+            47759
+          ]
+        },
+        {
+          "cluster": 6,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "reliability",
+              1
+            ],
+            [
+              "usability",
+              1
+            ],
+            [
+              "video transfer functionality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "difficult to work with and hard to learn editing functionality",
+              1
+            ],
+            [
+              "frequent, intermittent bugs and issues",
+              1
+            ],
+            [
+              "unable to fully utilize the software due to usability issues",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "ease of use for video editing functionality",
+              1
+            ],
+            [
+              "software that works reliably without frequent bugs",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47758
+          ]
+        },
+        {
+          "cluster": 7,
+          "review_count": 5,
+          "review_share": 0.25,
+          "sentiment_counts": {
+            "positive": 5
+          },
+          "top_aspects": [
+            [
+              "gameplay",
+              2
+            ],
+            [
+              "content variety",
+              1
+            ],
+            [
+              "difficulty level",
+              1
+            ],
+            [
+              "entertainment value",
+              1
+            ],
+            [
+              "gameplay depth",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "can be very frustrating when struggling with gameplay",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "diverse game content",
+              1
+            ],
+            [
+              "earning free and discounted real-world rewards",
+              1
+            ],
+            [
+              "enjoyable gameplay",
+              1
+            ],
+            [
+              "free-to-play options",
+              1
+            ],
+            [
+              "fun and humorous gameplay",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47753,
+            47751,
+            47760
+          ]
+        },
+        {
+          "cluster": 8,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "social interactions",
+              1
+            ],
+            [
+              "town building mechanics",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "helping neighbors in-game",
+              1
+            ],
+            [
+              "progression by earning money and buying buildings",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47749
+          ]
+        },
+        {
+          "cluster": 9,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "reliability",
+              1
+            ],
+            [
+              "security",
+              1
+            ],
+            [
+              "version relevance",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "the 2011 version is outdated and lacks recent updates.",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers norton over other pc security applications.",
+              1
+            ],
+            [
+              "prefers using the latest/2013 version to ensure all recent updates are captured.",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47757
+          ]
+        },
+        {
+          "cluster": 10,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "negative": 1
+          },
+          "top_aspects": [
+            [
+              "overall quality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "app is not that good compared to alternatives",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers cross stitch world app",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47763
+          ]
+        },
+        {
+          "cluster": 11,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "free channels",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "free channel availability",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47768
+          ]
+        }
+      ]
+    },
+    {
+      "k": 13,
+      "inertia": 0.731796386217429,
+      "silhouette": 0.11007593661336271,
+      "assignments": [
+        5,
+        1,
+        3,
+        11,
+        3,
+        1,
+        0,
+        4,
+        10,
+        2,
+        0,
+        3,
+        7,
+        6,
+        8,
+        12,
+        3,
+        1,
+        1,
+        9
+      ],
+      "personas": [
+        {
+          "cluster": 0,
+          "review_count": 2,
+          "review_share": 0.1,
+          "sentiment_counts": {
+            "positive": 2
+          },
+          "top_aspects": [
+            [
+              "installation",
+              2
+            ],
+            [
+              "compatibility",
+              1
+            ],
+            [
+              "multi-device support",
+              1
+            ],
+            [
+              "protection",
+              1
+            ],
+            [
+              "upsells",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "easy installation",
+              2
+            ],
+            [
+              "easy to use software",
+              1
+            ],
+            [
+              "guided setup process",
+              1
+            ],
+            [
+              "multi-device coverage (up to 3 devices)",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47755,
+            47759
+          ]
+        },
+        {
+          "cluster": 1,
+          "review_count": 4,
+          "review_share": 0.2,
+          "sentiment_counts": {
+            "positive": 4
+          },
+          "top_aspects": [
+            [
+              "brightness",
+              1
+            ],
+            [
+              "content availability",
+              1
+            ],
+            [
+              "functionality",
+              1
+            ],
+            [
+              "overall product",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "effective illumination",
+              1
+            ],
+            [
+              "watching the voice anytime",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47767,
+            47766,
+            47754
+          ]
+        },
+        {
+          "cluster": 2,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "reliability",
+              1
+            ],
+            [
+              "usability",
+              1
+            ],
+            [
+              "video transfer functionality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "difficult to work with and hard to learn editing functionality",
+              1
+            ],
+            [
+              "frequent, intermittent bugs and issues",
+              1
+            ],
+            [
+              "unable to fully utilize the software due to usability issues",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "ease of use for video editing functionality",
+              1
+            ],
+            [
+              "software that works reliably without frequent bugs",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47758
+          ]
+        },
+        {
+          "cluster": 3,
+          "review_count": 4,
+          "review_share": 0.2,
+          "sentiment_counts": {
+            "positive": 4
+          },
+          "top_aspects": [
+            [
+              "content variety",
+              1
+            ],
+            [
+              "difficulty level",
+              1
+            ],
+            [
+              "entertainment value",
+              1
+            ],
+            [
+              "gameplay",
+              1
+            ],
+            [
+              "gameplay depth",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "can be very frustrating when struggling with gameplay",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "diverse game content",
+              1
+            ],
+            [
+              "enjoyable gameplay",
+              1
+            ],
+            [
+              "fun and humorous gameplay",
+              1
+            ],
+            [
+              "high variety of dragons",
+              1
+            ],
+            [
+              "simple games",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47753,
+            47751,
+            47760
+          ]
+        },
+        {
+          "cluster": 4,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "negative": 1
+          },
+          "top_aspects": [
+            [
+              "pricing",
+              1
+            ],
+            [
+              "reliability",
+              1
+            ],
+            [
+              "security",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "felt burned by the product's poor performance",
+              1
+            ],
+            [
+              "product is overpriced compared to newer editions",
+              1
+            ],
+            [
+              "too many bugs, glitches, and issues with this version",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers competitor security software (e.g., norton)",
+              1
+            ],
+            [
+              "values reliable, bug-free pc protection",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47756
+          ]
+        },
+        {
+          "cluster": 5,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "social interactions",
+              1
+            ],
+            [
+              "town building mechanics",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "helping neighbors in-game",
+              1
+            ],
+            [
+              "progression by earning money and buying buildings",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47749
+          ]
+        },
+        {
+          "cluster": 6,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "backup functionality",
+              1
+            ],
+            [
+              "email reliability and security",
+              1
+            ],
+            [
+              "feature updates",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "alternative email services (gmail, hotmail) being spammed and compromised",
+              1
+            ],
+            [
+              "apple's high annual upgrade pricing",
+              1
+            ],
+            [
+              "lack of significant feature improvements in annual updates",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "purchasing software upgrades via third-party retailers like amazon for lower prices",
+              1
+            ],
+            [
+              "secure and reliable email service for family communication",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47762
+          ]
+        },
+        {
+          "cluster": 7,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "content selection",
+              1
+            ],
+            [
+              "interface",
+              1
+            ],
+            [
+              "navigation",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ],
+            [
+              "search functionality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "hitting 'see more' in the recorded shows section resets the position back to the beginning",
+              1
+            ],
+            [
+              "inability to consistently find shows using the search section",
+              1
+            ],
+            [
+              "interface requires scrolling through every single show sequentially instead of grouping into sections",
+              1
+            ],
+            [
+              "navigating back after selecting a show resets the scroll position to the very beginning",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "categorized show sections similar to other apps",
+              1
+            ],
+            [
+              "good selection of shows",
+              1
+            ],
+            [
+              "good value for money",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47761
+          ]
+        },
+        {
+          "cluster": 8,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "negative": 1
+          },
+          "top_aspects": [
+            [
+              "overall quality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "app is not that good compared to alternatives",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers cross stitch world app",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47763
+          ]
+        },
+        {
+          "cluster": 9,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "free channels",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "free channel availability",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47768
+          ]
+        },
+        {
+          "cluster": 10,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "reliability",
+              1
+            ],
+            [
+              "security",
+              1
+            ],
+            [
+              "version relevance",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "the 2011 version is outdated and lacks recent updates.",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers norton over other pc security applications.",
+              1
+            ],
+            [
+              "prefers using the latest/2013 version to ensure all recent updates are captured.",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47757
+          ]
+        },
+        {
+          "cluster": 11,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "accessibility",
+              1
+            ],
+            [
+              "content",
+              1
+            ],
+            [
+              "gameplay",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "personal difficulty playing the game well",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "family-friendly/kid-friendly content",
+              1
+            ],
+            [
+              "nik wallenda character or content",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47752
+          ]
+        },
+        {
+          "cluster": 12,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "gameplay",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ],
+            [
+              "rewards program",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "earning free and discounted real-world rewards",
+              1
+            ],
+            [
+              "free-to-play options",
+              1
+            ],
+            [
+              "playing blackjack and slots",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47764
+          ]
+        }
+      ]
+    },
+    {
+      "k": 14,
+      "inertia": 0.5887036604700516,
+      "silhouette": 0.08076140420462999,
+      "assignments": [
+        8,
+        0,
+        11,
+        13,
+        11,
+        0,
+        12,
+        2,
+        9,
+        7,
+        3,
+        11,
+        6,
+        5,
+        4,
+        10,
+        1,
+        0,
+        0,
+        10
+      ],
+      "personas": [
+        {
+          "cluster": 0,
+          "review_count": 4,
+          "review_share": 0.2,
+          "sentiment_counts": {
+            "positive": 4
+          },
+          "top_aspects": [
+            [
+              "brightness",
+              1
+            ],
+            [
+              "content availability",
+              1
+            ],
+            [
+              "functionality",
+              1
+            ],
+            [
+              "overall product",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "effective illumination",
+              1
+            ],
+            [
+              "watching the voice anytime",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47767,
+            47766,
+            47754
+          ]
+        },
+        {
+          "cluster": 1,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "difficulty level",
+              1
+            ],
+            [
+              "entertainment value",
+              1
+            ],
+            [
+              "simplicity",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "can be very frustrating when struggling with gameplay",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "fun and humorous gameplay",
+              1
+            ],
+            [
+              "simple games",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47765
+          ]
+        },
+        {
+          "cluster": 2,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "negative": 1
+          },
+          "top_aspects": [
+            [
+              "pricing",
+              1
+            ],
+            [
+              "reliability",
+              1
+            ],
+            [
+              "security",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "felt burned by the product's poor performance",
+              1
+            ],
+            [
+              "product is overpriced compared to newer editions",
+              1
+            ],
+            [
+              "too many bugs, glitches, and issues with this version",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers competitor security software (e.g., norton)",
+              1
+            ],
+            [
+              "values reliable, bug-free pc protection",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47756
+          ]
+        },
+        {
+          "cluster": 3,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "compatibility",
+              1
+            ],
+            [
+              "installation",
+              1
+            ],
+            [
+              "usability",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "easy installation",
+              1
+            ],
+            [
+              "easy to use software",
+              1
+            ],
+            [
+              "guided setup process",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47759
+          ]
+        },
+        {
+          "cluster": 4,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "negative": 1
+          },
+          "top_aspects": [
+            [
+              "overall quality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "app is not that good compared to alternatives",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers cross stitch world app",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47763
+          ]
+        },
+        {
+          "cluster": 5,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "backup functionality",
+              1
+            ],
+            [
+              "email reliability and security",
+              1
+            ],
+            [
+              "feature updates",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "alternative email services (gmail, hotmail) being spammed and compromised",
+              1
+            ],
+            [
+              "apple's high annual upgrade pricing",
+              1
+            ],
+            [
+              "lack of significant feature improvements in annual updates",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "purchasing software upgrades via third-party retailers like amazon for lower prices",
+              1
+            ],
+            [
+              "secure and reliable email service for family communication",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47762
+          ]
+        },
+        {
+          "cluster": 6,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "content selection",
+              1
+            ],
+            [
+              "interface",
+              1
+            ],
+            [
+              "navigation",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ],
+            [
+              "search functionality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "hitting 'see more' in the recorded shows section resets the position back to the beginning",
+              1
+            ],
+            [
+              "inability to consistently find shows using the search section",
+              1
+            ],
+            [
+              "interface requires scrolling through every single show sequentially instead of grouping into sections",
+              1
+            ],
+            [
+              "navigating back after selecting a show resets the scroll position to the very beginning",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "categorized show sections similar to other apps",
+              1
+            ],
+            [
+              "good selection of shows",
+              1
+            ],
+            [
+              "good value for money",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47761
+          ]
+        },
+        {
+          "cluster": 7,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "reliability",
+              1
+            ],
+            [
+              "usability",
+              1
+            ],
+            [
+              "video transfer functionality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "difficult to work with and hard to learn editing functionality",
+              1
+            ],
+            [
+              "frequent, intermittent bugs and issues",
+              1
+            ],
+            [
+              "unable to fully utilize the software due to usability issues",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "ease of use for video editing functionality",
+              1
+            ],
+            [
+              "software that works reliably without frequent bugs",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47758
+          ]
+        },
+        {
+          "cluster": 8,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "social interactions",
+              1
+            ],
+            [
+              "town building mechanics",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "helping neighbors in-game",
+              1
+            ],
+            [
+              "progression by earning money and buying buildings",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47749
+          ]
+        },
+        {
+          "cluster": 9,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "reliability",
+              1
+            ],
+            [
+              "security",
+              1
+            ],
+            [
+              "version relevance",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "the 2011 version is outdated and lacks recent updates.",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers norton over other pc security applications.",
+              1
+            ],
+            [
+              "prefers using the latest/2013 version to ensure all recent updates are captured.",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47757
+          ]
+        },
+        {
+          "cluster": 10,
+          "review_count": 2,
+          "review_share": 0.1,
+          "sentiment_counts": {
+            "positive": 2
+          },
+          "top_aspects": [
+            [
+              "pricing",
+              2
+            ],
+            [
+              "free channels",
+              1
+            ],
+            [
+              "gameplay",
+              1
+            ],
+            [
+              "rewards program",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "earning free and discounted real-world rewards",
+              1
+            ],
+            [
+              "free channel availability",
+              1
+            ],
+            [
+              "free-to-play options",
+              1
+            ],
+            [
+              "playing blackjack and slots",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47764,
+            47768
+          ]
+        },
+        {
+          "cluster": 11,
+          "review_count": 3,
+          "review_share": 0.15,
+          "sentiment_counts": {
+            "positive": 3
+          },
+          "top_aspects": [
+            [
+              "content variety",
+              1
+            ],
+            [
+              "gameplay",
+              1
+            ],
+            [
+              "gameplay depth",
+              1
+            ],
+            [
+              "overall game quality",
+              1
+            ],
+            [
+              "puzzle variety",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "diverse game content",
+              1
+            ],
+            [
+              "enjoyable gameplay",
+              1
+            ],
+            [
+              "high variety of dragons",
+              1
+            ],
+            [
+              "thought-provoking gameplay",
+              1
+            ],
+            [
+              "varied puzzles",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47753,
+            47751,
+            47760
+          ]
+        },
+        {
+          "cluster": 12,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "installation",
+              1
+            ],
+            [
+              "multi-device support",
+              1
+            ],
+            [
+              "protection",
+              1
+            ],
+            [
+              "upsells",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "easy installation",
+              1
+            ],
+            [
+              "multi-device coverage (up to 3 devices)",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47755
+          ]
+        },
+        {
+          "cluster": 13,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "accessibility",
+              1
+            ],
+            [
+              "content",
+              1
+            ],
+            [
+              "gameplay",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "personal difficulty playing the game well",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "family-friendly/kid-friendly content",
+              1
+            ],
+            [
+              "nik wallenda character or content",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47752
+          ]
+        }
+      ]
+    },
+    {
+      "k": 15,
+      "inertia": 0.4346265606135514,
+      "silhouette": 0.07705100191351992,
+      "assignments": [
+        8,
+        1,
+        7,
+        4,
+        7,
+        1,
+        12,
+        0,
+        9,
+        6,
+        5,
+        7,
+        2,
+        3,
+        10,
+        14,
+        13,
+        1,
+        1,
+        11
+      ],
+      "personas": [
+        {
+          "cluster": 0,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "negative": 1
+          },
+          "top_aspects": [
+            [
+              "pricing",
+              1
+            ],
+            [
+              "reliability",
+              1
+            ],
+            [
+              "security",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "felt burned by the product's poor performance",
+              1
+            ],
+            [
+              "product is overpriced compared to newer editions",
+              1
+            ],
+            [
+              "too many bugs, glitches, and issues with this version",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers competitor security software (e.g., norton)",
+              1
+            ],
+            [
+              "values reliable, bug-free pc protection",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47756
+          ]
+        },
+        {
+          "cluster": 1,
+          "review_count": 4,
+          "review_share": 0.2,
+          "sentiment_counts": {
+            "positive": 4
+          },
+          "top_aspects": [
+            [
+              "brightness",
+              1
+            ],
+            [
+              "content availability",
+              1
+            ],
+            [
+              "functionality",
+              1
+            ],
+            [
+              "overall product",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "effective illumination",
+              1
+            ],
+            [
+              "watching the voice anytime",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47767,
+            47766,
+            47754
+          ]
+        },
+        {
+          "cluster": 2,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "content selection",
+              1
+            ],
+            [
+              "interface",
+              1
+            ],
+            [
+              "navigation",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ],
+            [
+              "search functionality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "hitting 'see more' in the recorded shows section resets the position back to the beginning",
+              1
+            ],
+            [
+              "inability to consistently find shows using the search section",
+              1
+            ],
+            [
+              "interface requires scrolling through every single show sequentially instead of grouping into sections",
+              1
+            ],
+            [
+              "navigating back after selecting a show resets the scroll position to the very beginning",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "categorized show sections similar to other apps",
+              1
+            ],
+            [
+              "good selection of shows",
+              1
+            ],
+            [
+              "good value for money",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47761
+          ]
+        },
+        {
+          "cluster": 3,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "backup functionality",
+              1
+            ],
+            [
+              "email reliability and security",
+              1
+            ],
+            [
+              "feature updates",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "alternative email services (gmail, hotmail) being spammed and compromised",
+              1
+            ],
+            [
+              "apple's high annual upgrade pricing",
+              1
+            ],
+            [
+              "lack of significant feature improvements in annual updates",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "purchasing software upgrades via third-party retailers like amazon for lower prices",
+              1
+            ],
+            [
+              "secure and reliable email service for family communication",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47762
+          ]
+        },
+        {
+          "cluster": 4,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "accessibility",
+              1
+            ],
+            [
+              "content",
+              1
+            ],
+            [
+              "gameplay",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "personal difficulty playing the game well",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "family-friendly/kid-friendly content",
+              1
+            ],
+            [
+              "nik wallenda character or content",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47752
+          ]
+        },
+        {
+          "cluster": 5,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "compatibility",
+              1
+            ],
+            [
+              "installation",
+              1
+            ],
+            [
+              "usability",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "easy installation",
+              1
+            ],
+            [
+              "easy to use software",
+              1
+            ],
+            [
+              "guided setup process",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47759
+          ]
+        },
+        {
+          "cluster": 6,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "mixed": 1
+          },
+          "top_aspects": [
+            [
+              "reliability",
+              1
+            ],
+            [
+              "usability",
+              1
+            ],
+            [
+              "video transfer functionality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "difficult to work with and hard to learn editing functionality",
+              1
+            ],
+            [
+              "frequent, intermittent bugs and issues",
+              1
+            ],
+            [
+              "unable to fully utilize the software due to usability issues",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "ease of use for video editing functionality",
+              1
+            ],
+            [
+              "software that works reliably without frequent bugs",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47758
+          ]
+        },
+        {
+          "cluster": 7,
+          "review_count": 3,
+          "review_share": 0.15,
+          "sentiment_counts": {
+            "positive": 3
+          },
+          "top_aspects": [
+            [
+              "content variety",
+              1
+            ],
+            [
+              "gameplay",
+              1
+            ],
+            [
+              "gameplay depth",
+              1
+            ],
+            [
+              "overall game quality",
+              1
+            ],
+            [
+              "puzzle variety",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "diverse game content",
+              1
+            ],
+            [
+              "enjoyable gameplay",
+              1
+            ],
+            [
+              "high variety of dragons",
+              1
+            ],
+            [
+              "thought-provoking gameplay",
+              1
+            ],
+            [
+              "varied puzzles",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47753,
+            47751,
+            47760
+          ]
+        },
+        {
+          "cluster": 8,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "social interactions",
+              1
+            ],
+            [
+              "town building mechanics",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "helping neighbors in-game",
+              1
+            ],
+            [
+              "progression by earning money and buying buildings",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47749
+          ]
+        },
+        {
+          "cluster": 9,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "reliability",
+              1
+            ],
+            [
+              "security",
+              1
+            ],
+            [
+              "version relevance",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "the 2011 version is outdated and lacks recent updates.",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers norton over other pc security applications.",
+              1
+            ],
+            [
+              "prefers using the latest/2013 version to ensure all recent updates are captured.",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47757
+          ]
+        },
+        {
+          "cluster": 10,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "negative": 1
+          },
+          "top_aspects": [
+            [
+              "overall quality",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "app is not that good compared to alternatives",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "prefers cross stitch world app",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47763
+          ]
+        },
+        {
+          "cluster": 11,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "free channels",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "free channel availability",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47768
+          ]
+        },
+        {
+          "cluster": 12,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "installation",
+              1
+            ],
+            [
+              "multi-device support",
+              1
+            ],
+            [
+              "protection",
+              1
+            ],
+            [
+              "upsells",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "easy installation",
+              1
+            ],
+            [
+              "multi-device coverage (up to 3 devices)",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47755
+          ]
+        },
+        {
+          "cluster": 13,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "difficulty level",
+              1
+            ],
+            [
+              "entertainment value",
+              1
+            ],
+            [
+              "simplicity",
+              1
+            ]
+          ],
+          "top_pain_points": [
+            [
+              "can be very frustrating when struggling with gameplay",
+              1
+            ]
+          ],
+          "top_preferences": [
+            [
+              "fun and humorous gameplay",
+              1
+            ],
+            [
+              "simple games",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47765
+          ]
+        },
+        {
+          "cluster": 14,
+          "review_count": 1,
+          "review_share": 0.05,
+          "sentiment_counts": {
+            "positive": 1
+          },
+          "top_aspects": [
+            [
+              "gameplay",
+              1
+            ],
+            [
+              "pricing",
+              1
+            ],
+            [
+              "rewards program",
+              1
+            ]
+          ],
+          "top_pain_points": [],
+          "top_preferences": [
+            [
+              "earning free and discounted real-world rewards",
+              1
+            ],
+            [
+              "free-to-play options",
+              1
+            ],
+            [
+              "playing blackjack and slots",
+              1
+            ]
+          ],
+          "representative_review_ids": [
+            47764
+          ]
+        }
+      ]
+    }
+  ]
+}
