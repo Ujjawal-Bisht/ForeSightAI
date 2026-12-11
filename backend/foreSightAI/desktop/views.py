@@ -39,7 +39,8 @@ class DesktopBoundary:
         else:
             return HttpResponseForbidden("Open ForeSightAI from the desktop launcher.")
         response["Cache-Control"] = "no-store"
-        response["Referrer-Policy"] = "no-referrer"
+        # Chromium sends Origin: null for form navigations under no-referrer.
+        response["Referrer-Policy"] = "same-origin"
         response["Content-Security-Policy"] = (
             "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; "
             "form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
@@ -100,10 +101,12 @@ def create_project(request):
 
 def _project(request, project, error=None):
     jobs = project.jobs.order_by("-id")
-    active = jobs.filter(status__in=[Job.Status.QUEUED, Job.Status.RUNNING]).first()
+    active = jobs.filter(status__in=Job.OPEN).first()
     changes = project.confirmed_changes or project.suggested_changes
     return render(request, "desktop/project.html", {
         "project": project, "jobs": jobs, "active": active, "error": error,
+        "refresh": active is not None and active.status != Job.Status.PAUSED and error is None,
+        "can_delete": active is None or active.status not in Job.IN_FLIGHT,
         "changes": changes, "extra_rows": range(max(0, 20 - len(changes))),
         "cohort_size": len(project.cohort_report["review_ids"]) if project.cohort_report else 0,
     })
@@ -119,13 +122,19 @@ def project_detail(request, project_id):
 def project_action(request, project_id):
     project = get_object_or_404(Project.objects.select_for_update(), pk=project_id)
     action = request.POST.get("action")
-    if project.jobs.filter(status__in=[Job.Status.QUEUED, Job.Status.RUNNING]).exists():
-        return _project(request, project, "Wait for the active job to finish.")
     if action == "delete":
         if request.POST.get("confirm_delete") != "yes":
             return _project(request, project, "Confirm that you want to delete this project and its reports.")
+        active = project.jobs.select_for_update().filter(status__in=Job.OPEN).first()
+        if active is not None and active.status in Job.IN_FLIGHT:
+            return _project(request, project, "Cancel or pause the running process before deleting this project.")
         project.delete()
         return redirect("desktop-home")
+
+    if action in {"pause", "cancel", "resume"}:
+        return _control_job(request, project, action)
+    if project.jobs.filter(status__in=Job.OPEN).exists():
+        return _project(request, project, "Finish or cancel the current process before starting another.")
 
     if action in {Job.Kind.PROPOSAL, Job.Kind.SAMPLE, Job.Kind.FULL}:
         Job.objects.create(project=project, kind=action)
@@ -150,17 +159,37 @@ def project_action(request, project_id):
             if not project.cohort_report:
                 return _project(request, project, "Analyze the reviews before starting an assessment.")
             Job.objects.create(project=project, kind=Job.Kind.ASSESS, changes=changes, cohort=project.cohort_report)
-    elif action == "resume":
-        try:
-            job_id = int(request.POST.get("job_id", ""))
-        except ValueError:
-            return _project(request, project, "Choose a failed job to resume.")
-        job = get_object_or_404(project.jobs, pk=job_id, status=Job.Status.FAILED)
-        job.status, job.error = Job.Status.QUEUED, ""
-        job.save(update_fields=["status", "error"])
     else:
         return _project(request, project, "Choose a valid project action.")
     return redirect("desktop-project", project_id=project.id)
+
+
+def _control_job(request, project, action):
+    try:
+        job_id = int(request.POST.get("job_id", ""))
+    except ValueError:
+        return _project(request, project, "Choose a process to control.")
+    job = get_object_or_404(project.jobs.select_for_update(), pk=job_id)
+    transitions = {
+        "pause": {Job.Status.QUEUED: Job.Status.PAUSED, Job.Status.RUNNING: Job.Status.PAUSING},
+        "cancel": {
+            Job.Status.QUEUED: Job.Status.CANCELLED,
+            Job.Status.PAUSED: Job.Status.CANCELLED,
+            Job.Status.RUNNING: Job.Status.CANCELLING,
+            Job.Status.PAUSING: Job.Status.CANCELLING,
+        },
+        "resume": {Job.Status.PAUSED: Job.Status.QUEUED, Job.Status.FAILED: Job.Status.QUEUED},
+    }
+    status = transitions[action].get(job.status)
+    if status is None:
+        return _project(request, project, "This process has already changed. Check its current status.")
+    if action == "resume" and project.jobs.exclude(pk=job.pk).filter(status__in=Job.OPEN).exists():
+        return _project(request, project, "Finish or cancel the current process before resuming another.")
+    updates = {"status": status, "error": ""}
+    if status == Job.Status.CANCELLED:
+        updates["result"] = None
+    Job.objects.filter(pk=job.pk).update(**updates)
+    return redirect("desktop-project", project_id=project.pk)
 
 
 @require_safe

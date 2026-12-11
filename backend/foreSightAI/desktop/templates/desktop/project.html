@@ -3,8 +3,20 @@
 {% block main %}
 <a href="{% url 'desktop-home' %}">All projects</a>
 <h1>{{ project.name }}</h1>
+<p><a href="#delete-project">Delete project</a></p>
 {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
-{% if active %}<p class="status" role="status">{{ active.get_kind_display }} · {{ active.get_status_display }}{% if active.total %} · {{ active.progress }} of {{ active.total }}{% endif %}</p>{% endif %}
+{% if active %}
+<div class="status">
+<p role="status">{{ active.get_kind_display }} &middot; {{ active.get_status_display }}{% if active.total %} &middot; {{ active.progress }} of {{ active.total }}{% endif %}</p>
+<form action="{% url 'desktop-action' project.id %}" method="post">{% csrf_token %}
+<input type="hidden" name="job_id" value="{{ active.id }}">
+{% if active.status == "queued" or active.status == "running" %}<button class="secondary" name="action" value="pause">Pause</button>{% endif %}
+{% if active.status == "paused" %}<button name="action" value="resume">Resume</button>{% endif %}
+{% if active.status != "cancelling" %}<button class="danger" name="action" value="cancel">Cancel process</button>{% endif %}
+</form>
+{% if active.status == "pausing" or active.status == "cancelling" %}<p class="muted">Waiting for the current local operation to finish.</p>{% endif %}
+</div>
+{% endif %}
 <div class="split">
 <section class="panel"><h2>Imported reviews</h2>
 <div class="stat">{{ project.review_counts.accepted }}</div>
@@ -48,11 +60,12 @@
 {% for section in project.proposal_sections %}<h3>{{ section.source }}</h3><p class="raw">{{ section.text }}</p>{% endfor %}
 </details>
 </section>
-{% if not active %}
-<section class="panel"><h2>Delete project</h2>
+<section class="panel" id="delete-project"><h2>Delete project</h2>
+{% if can_delete %}
 <form method="post" action="{% url 'desktop-action' project.id %}">{% csrf_token %}
 <label><input type="checkbox" name="confirm_delete" value="yes" required> Delete the imported data and saved reports.</label>
 <button class="danger" name="action" value="delete">Delete project</button>
-</form></section>
-{% endif %}
+</form>
+{% else %}<p class="muted">Cancel or pause the current process before deleting this project.</p>{% endif %}
+</section>
 {% endblock %}

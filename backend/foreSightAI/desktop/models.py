@@ -43,8 +43,15 @@ class Job(models.Model):
     class Status(models.TextChoices):
         QUEUED = "queued", "Queued"
         RUNNING = "running", "Running"
+        PAUSING = "pausing", "Pausing"
+        PAUSED = "paused", "Paused"
+        CANCELLING = "cancelling", "Cancelling"
+        CANCELLED = "cancelled", "Cancelled"
         FAILED = "failed", "Failed"
         DONE = "done", "Complete"
+
+    IN_FLIGHT = (Status.RUNNING, Status.PAUSING, Status.CANCELLING)
+    OPEN = (Status.QUEUED, *IN_FLIGHT, Status.PAUSED)
 
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="jobs")
     kind = models.CharField(max_length=10, choices=Kind)
@@ -61,7 +68,7 @@ class Job(models.Model):
         constraints = [
             models.UniqueConstraint(
                 fields=["project"],
-                condition=models.Q(status__in=["queued", "running"]),
+                condition=models.Q(status__in=["queued", "running", "pausing", "cancelling", "paused"]),
                 name="desktop_project_one_active_job",
             )
         ]

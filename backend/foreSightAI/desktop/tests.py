@@ -53,6 +53,33 @@ def stub_embed(texts):
 
 
 class OfflineDesktopTests(TestCase):
+    def test_import_requires_same_origin_and_session_csrf_token(self):
+        host = "127.0.0.1:8765"
+        origin = f"http://{host}"
+        client = Client(enforce_csrf_checks=True, HTTP_HOST=host)
+        client.get("/launch/", headers={"X-ForeSight-Launch": settings.DESKTOP_LAUNCH_TOKEN})
+        page = client.get("/")
+        self.assertEqual(page.headers["Referrer-Policy"], "same-origin")
+        csrf_token = str(page.context["csrf_token"])
+
+        def submit(request_origin, token):
+            return client.post("/projects/new/", {
+                "name": "Release review",
+                "reviews": SimpleUploadedFile("reviews.csv", b"text,rating\nFast startup,5\nSlow launch,2\nStable app,4\nHelpful menus,3\n"),
+                "proposal": SimpleUploadedFile("proposal.txt", b"Reduce startup time."),
+                "csrfmiddlewaretoken": token,
+            }, headers={"Origin": request_origin})
+
+        self.assertEqual(submit("null", csrf_token).status_code, 403)
+        self.assertEqual(submit("http://127.0.0.1:8766", csrf_token).status_code, 403)
+        self.assertEqual(submit(origin, "").status_code, 403)
+        self.assertFalse(Project.objects.exists())
+        response = submit(origin, csrf_token)
+        self.assertEqual(response.status_code, 302, response.context["error"] if response.context else None)
+        project = Project.objects.get()
+        self.assertRedirects(response, f"/projects/{project.pk}/", fetch_redirect_response=False)
+        self.assertEqual(project.review_counts["accepted"], 4)
+
     def test_projects_keep_review_data_and_assessments_local(self):
         client = Client(HTTP_HOST="127.0.0.1")
         self.assertEqual(client.get("/").status_code, 403)
@@ -108,6 +135,85 @@ class OfflineDesktopTests(TestCase):
         client.post(actions, {"action": "delete", "confirm_delete": "yes"})
         self.assertFalse(Project.objects.filter(pk=project.pk).exists())
         self.assertTrue(Project.objects.filter(pk=peer.pk).exists())
+
+    def test_pause_resumes_at_proposal_checkpoint_and_delete_is_confirmed(self):
+        client = Client(HTTP_HOST="127.0.0.1")
+        client.get("/launch/", headers={"X-ForeSight-Launch": settings.DESKTOP_LAUNCH_TOKEN})
+        project = Project.objects.create(name="Release", proposal_sections=[
+            {"source": f"Paragraph {number}", "text": f"Change {number}"}
+            for number in range(1, 4)
+        ])
+        peer = Project.objects.create(name="Other release")
+        job = project.jobs.create(kind=Job.Kind.PROPOSAL)
+        actions = f"/projects/{project.pk}/actions/"
+
+        def control(action):
+            return client.post(actions, {"action": action, "job_id": job.pk})
+
+        self.assertEqual(control("pause").status_code, 302)
+        self.assertFalse(process_next())
+        self.assertEqual(control("resume").status_code, 302)
+
+        def first_batch(prompt):
+            locked = client.post(actions, {"action": "delete", "confirm_delete": "yes"})
+            self.assertContains(locked, "before deleting this project")
+            self.assertEqual(control("pause").status_code, 302)
+            return StubModel().generate(prompt)
+
+        self.assertTrue(process_next(lambda: nullcontext(SimpleNamespace(generate=first_batch))))
+        job.refresh_from_db()
+        self.assertEqual((job.status, job.progress, job.total), (Job.Status.PAUSED, 1, 2))
+        page = client.get(f"/projects/{project.pk}/")
+        self.assertContains(page, 'value="resume"')
+        self.assertContains(page, 'value="cancel"')
+        self.assertContains(page, 'value="delete"')
+        self.assertNotContains(page, 'http-equiv="refresh"')
+        self.assertContains(control("sample"), "before starting another")
+        self.assertEqual(control("resume").status_code, 302)
+
+        def last_batch(prompt):
+            self.assertIn('"source": "Paragraph 3"', prompt)
+            self.assertNotIn('"source": "Paragraph 1"', prompt)
+            return '{"changes": []}'
+
+        self.assertTrue(process_next(lambda: nullcontext(SimpleNamespace(generate=last_batch))))
+        job.refresh_from_db()
+        project.refresh_from_db()
+        self.assertEqual(job.status, Job.Status.DONE)
+        self.assertEqual(len(project.suggested_changes), 2)
+        self.assertContains(client.post(actions, {"action": "delete"}), "Confirm that you want to delete")
+        self.assertTrue(Project.objects.filter(pk=project.pk).exists())
+        self.assertRedirects(client.post(actions, {"action": "delete", "confirm_delete": "yes"}), "/")
+        self.assertFalse(Job.objects.filter(pk=job.pk).exists())
+        self.assertTrue(Project.objects.filter(pk=peer.pk).exists())
+
+    def test_cancel_running_job_discards_unpublished_output(self):
+        client = Client(HTTP_HOST="127.0.0.1")
+        client.get("/launch/", headers={"X-ForeSight-Launch": settings.DESKTOP_LAUNCH_TOKEN})
+        project = Project.objects.create(name="Release", proposal_sections=[
+            {"source": "Paragraph 1", "text": "Reduce startup time."},
+            {"source": "Paragraph 2", "text": "Improve crash recovery."},
+        ])
+        job = project.jobs.create(kind=Job.Kind.PROPOSAL)
+        actions = f"/projects/{project.pk}/actions/"
+
+        def generate(prompt):
+            self.assertEqual(client.post(actions, {"action": "cancel", "job_id": job.pk}).status_code, 302)
+            job.refresh_from_db()
+            self.assertEqual(job.status, Job.Status.CANCELLING)
+            return StubModel().generate(prompt)
+
+        self.assertTrue(process_next(lambda: nullcontext(SimpleNamespace(generate=generate))))
+        job.refresh_from_db()
+        project.refresh_from_db()
+        self.assertEqual(job.status, Job.Status.CANCELLED)
+        self.assertIsNone(job.result)
+        self.assertEqual(project.suggested_changes, [])
+        self.assertContains(client.post(actions, {"action": "resume", "job_id": job.pk}), "already changed")
+        self.assertEqual(client.post(actions, {"action": "proposal"}).status_code, 302)
+        replacement = project.jobs.get(status=Job.Status.QUEUED)
+        self.assertEqual(client.post(actions, {"action": "cancel", "job_id": replacement.pk}).status_code, 302)
+        self.assertFalse(process_next())
 
     def test_excel_mapping_and_pdf_without_text(self):
         output = io.BytesIO()

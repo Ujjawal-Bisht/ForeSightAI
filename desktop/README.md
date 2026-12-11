@@ -29,6 +29,8 @@ The ZIP includes a file manifest. Publish the ZIP's SHA-256 checksum alongside i
 3. Analyze up to 200 rating-balanced reviews first, or run a resumable full analysis.
 4. Run the assessment and export the printable HTML report if needed.
 
+Pause, resume, or cancel processing from the project page. A running job responds after its current local operation finishes. Resume retains saved checkpoints. Cancel ends the job and keeps the project and any completed reports. To remove the project's imported data and saved reports, open **Delete project** and confirm. Pause or cancel any running job before deleting its project.
+
 The report separates review excerpts from model-generated reactions. The release recommendation is the most cautious of the individual change recommendations. It does not estimate interactions between changes or represent measured deployment outcomes.
 
 ## Verification

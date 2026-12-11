@@ -11,6 +11,8 @@ class Command(BaseCommand):
     help = "Run the single worker managed by the desktop launcher."
 
     def handle(self, *args, **options):
+        Job.objects.filter(status=Job.Status.PAUSING).update(status=Job.Status.PAUSED)
+        Job.objects.filter(status=Job.Status.CANCELLING).update(status=Job.Status.CANCELLED, result=None)
         Job.objects.filter(status=Job.Status.RUNNING).update(
             status=Job.Status.FAILED,
             error="The application closed during analysis. Resume this job to continue.",
